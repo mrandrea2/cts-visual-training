@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { COLORI_STROOP, valuta, riepilogo } from '../giochi.js'
+import { COLORI_STROOP, valuta, riepilogo, andamento } from '../giochi.js'
+import { GraficoTempi } from './GraficoTempi.jsx'
 import { Freccia } from './Stimolo.jsx'
 import { sbloccaAudio, tono, bipConto } from '../audio.js'
 
@@ -121,6 +122,7 @@ function Fine({ gioco, ris, record, nuovoRecord, onRigioca, onIntro, onEsci }) {
           <div key={v.nome} className="tab-riga"><span>{v.nome}</span><span className="esito">{v.valore}</span></div>
         ))}
       </div>
+      <GraficoTempi a={ris.andamento} totale={ris.totale} />
       <p className="nota centro">Il risultato non viene salvato: chiudendo l'app si cancella.</p>
       <div className="azioni-fine">
         <button type="button" className="btn-avvia grande" onClick={onRigioca}>Rigioca</button>
@@ -184,7 +186,8 @@ export default function Gioco({ gioco, record, onRecord, onEsci }) {
       const v = valuta(gioco, prova, risposta, combo)
       combo = v.esito === 'ok' || v.esito === 'inibito' ? combo + 1 : 0
       punti += v.punti
-      prove.push({ tipo: prova.tipo, esito: v.esito, rt: risposta?.rt })
+      // t = momento del tocco (o della fine della prova) in ms dall'inizio del gioco
+      prove.push({ tipo: prova.tipo, esito: v.esito, rt: risposta?.rt, t: Math.round(prova.t0 + (risposta?.rt ?? 0)) })
       setHud({ punti, combo, frazione: Math.min(1, (performance.now() - t0) / totale) })
       if (v.esito !== 'inibito' || gioco.id === 'sart') setFlash({ n: ++nFlash, punti: v.punti, buono: v.punti > 0 })
       if (v.punti < 0) tono(170, 0.16, 'square', 0.35)
@@ -193,6 +196,7 @@ export default function Gioco({ gioco, record, onRecord, onEsci }) {
     while (!stop.current && mio === giro.current && performance.now() - t0 < totale) {
       const prova = gioco.prova(prec, storia, livello)
       const inizio = performance.now()
+      prova.t0 = inizio - t0
       let risposta = null
       for (const f of prova.fasi) {
         setVista(f.vista)
@@ -218,7 +222,7 @@ export default function Gioco({ gioco, record, onRecord, onEsci }) {
     }
     if (stop.current || mio !== giro.current) return
     try { await wake.current?.release() } catch (e) { /* niente */ }
-    const r = { ...riepilogo(gioco, prove), punti }
+    const r = { ...riepilogo(gioco, prove), punti, andamento: andamento(prove), totale }
     setNuovoRecord(record == null || punti > record)
     onRecord(gioco.id, punti)
     setRis(r)

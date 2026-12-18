@@ -503,3 +503,20 @@ button { user-select: none; -webkit-user-select: none; }
 .stim-freccia { position: absolute; inset: 0; display: grid; place-items: center; }
 .stim-freccia svg { filter: drop-shadow(0 0 2vmin rgba(0,0,0,.35)); }
 .stim-freccia .stim-etichetta { position: absolute; bottom: calc(env(safe-area-inset-bottom) + 24px); left: 0; right: 0; text-align: center; }
+
+/* grafico dei tempi nei giochi */
+.grafico-tempi { text-align: left; margin-top: 18px; }
+.grafico-tempi h2 { font-family: var(--titolo); font-size: 24px; margin: 0 0 8px; }
+.grafico-tempi svg { width: 100%; height: auto; display: block; background: var(--carta); border-radius: var(--raggio); }
+.gt-asse { fill: var(--tenue); font-size: 11px; font-family: "Barlow", sans-serif; }
+.gt-legenda { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 2px 2px; font-size: 14px; color: var(--tenue); }
+.gt-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.gt-legenda i { display: inline-block; }
+.gt-punto { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.75); }
+.gt-linea { width: 18px; height: 3px; background: #EEE300; border-radius: 2px; }
+.gt-err { width: 0; height: 14px; border-left: 2px dashed #FF5A5A; }
+.gt-dopo { width: 10px; height: 10px; border-radius: 50%; background: #FF8A00; }
+.gt-nota { font-size: 14px; color: var(--tenue); margin: 4px 2px 10px; }
+.gt-riga { flex-direction: column; align-items: flex-start; gap: 2px; }
+.gt-riga .esito { text-align: left; font-weight: 600; }
+.gt-riga .esito { white-space: normal; overflow: visible; text-overflow: clip; }

@@ -25,3 +25,6 @@ Andrea crea il repository vuoto su GitHub, Claude carica il codice; poi una sola
 
 ## Installare l'app
 Tasto «Installa l'app» in home: su Android/Chrome apre l'installazione, su iPhone mostra i passaggi (Safari → Condividi → Aggiungi alla schermata Home).
+
+## Risultati dei giochi
+Grafico «Velocità nel tempo»: tempo di reazione di ogni tocco giusto, andamento (media di 5 tocchi), errori e tocco subito dopo un errore. Sotto: primo terzo contro ultimo terzo (calo o crescita, soglia 25 ms), velocità dopo un errore rispetto a dopo una risposta giusta, errori di fila.

@@ -238,3 +238,52 @@ export function riepilogo(gioco, prove) {
   const stelle = precisione >= 95 ? 3 : precisione >= 85 ? 2 : precisione >= 70 ? 1 : 0
   return { precisione, stelle, voci }
 }
+
+// ---------- Andamento nel tempo ----------
+// Velocità dei tocchi giusti lungo il gioco e cosa succede subito dopo un errore.
+const SOGLIA = 25 // ms: sotto questa differenza la velocità si considera uguale
+const ERRORE = (e) => e === 'errore' || e === 'sbagliato'
+
+export function andamento(prove) {
+  const punti = []
+  const errori = []
+  prove.forEach((p, i) => {
+    const prima = prove[i - 1]
+    if (ERRORE(p.esito)) errori.push({ t: p.t, esito: p.esito })
+    if (p.esito === 'ok' && p.rt != null) punti.push({ t: p.t, rt: p.rt, dopoErrore: !!prima && ERRORE(prima.esito) })
+  })
+  // media mobile su 5 tocchi
+  const linea = punti.map((p, i) => {
+    const fin = punti.slice(Math.max(0, i - 2), i + 3)
+    return { t: p.t, rt: media(fin.map((x) => x.rt)) }
+  })
+
+  // primo terzo contro ultimo terzo dei tocchi giusti
+  let trend = null
+  if (punti.length >= 6) {
+    const k = Math.floor(punti.length / 3)
+    const inizio = media(punti.slice(0, k).map((x) => x.rt))
+    const fine = media(punti.slice(-k).map((x) => x.rt))
+    const d = fine - inizio
+    trend = { inizio, fine, d, testo:
+      Math.abs(d) < SOGLIA ? 'Stabile: velocità costante dall\u2019inizio alla fine.'
+        : d > 0 ? `In calo: alla fine sei più lento di ${d} ms (stanchezza o attenzione che cala).`
+          : `In crescita: alla fine sei più veloce di ${-d} ms.` }
+  }
+
+  // dopo un errore: tocco giusto subito dopo un errore contro tocco giusto dopo una risposta giusta
+  let dopo = null
+  const rtDopoErr = punti.filter((p) => p.dopoErrore).map((p) => p.rt)
+  const rtDopoOk = prove.map((p, i) => (p.esito === 'ok' && p.rt != null && i > 0 && (prove[i - 1].esito === 'ok' || prove[i - 1].esito === 'inibito') ? p.rt : null)).filter((x) => x != null)
+  const errDiFila = prove.filter((p, i) => i > 0 && ERRORE(p.esito) && ERRORE(prove[i - 1].esito)).length
+  if (!errori.length) dopo = { testo: 'Nessun errore: non c\u2019è niente da confrontare.' }
+  else if (!rtDopoErr.length || !rtDopoOk.length) dopo = { testo: 'Troppi pochi tocchi giusti dopo un errore per confrontare.' }
+  else {
+    const d = media(rtDopoErr) - media(rtDopoOk)
+    dopo = { d, n: rtDopoErr.length, testo:
+      Math.abs(d) < SOGLIA ? `Dopo un errore mantieni la stessa velocità (${d > 0 ? '+' : ''}${d} ms).`
+        : d > 0 ? `Dopo un errore rallenti di ${d} ms: ti controlli di più prima di toccare.`
+          : `Dopo un errore acceleri di ${-d} ms: attenzione, è lì che si rischia di sbagliare ancora.` }
+  }
+  return { punti, errori, linea, trend, dopo, errDiFila }
+}
