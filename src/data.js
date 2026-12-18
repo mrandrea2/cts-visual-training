@@ -271,7 +271,6 @@ export const MET_DEFAULT = {
   bpm: 120, // battiti al minuto
   gruppo: 4, // battiti in un gruppo (1 = tutti uguali)
   pattern: patternBase(4),
-  voce: false, // dice la parola dei battiti che ne hanno una
   durataSerie: 30, // 0 = libera, fino a Stop
   serie: 4,
   recupero: 45,
@@ -342,7 +341,7 @@ export const METRONOMO = [
     id: 'alternato', gruppo: 'racchetta',
     nome: 'Palleggio alternato · dritto e rovescio del piatto',
     desc: 'Verso l\u2019alto, girando la racchetta a ogni colpo. Suono ALTO = faccia del dritto, suono DIVERSO = faccia del rovescio.',
-    imp: { ...PR, bpm: 66, gruppo: 2, pattern: [B('alto', 'Dritto'), B('diverso', 'Rovescio')], voce: true },
+    imp: { ...PR, bpm: 66, gruppo: 2, pattern: [B('alto', 'Dritto'), B('diverso', 'Rovescio')] },
   },
   {
     id: 'muro', gruppo: 'racchetta',
@@ -355,7 +354,7 @@ export const METRONOMO = [
     nome: 'Shadow tennis a tempo',
     desc: 'Racchetta in mano. Suono ALTO = split step, due battiti muti = passi di aggiustamento, suono DIVERSO = colpo simulato.',
     imp: {
-      ...PR, bpm: 96, gruppo: 4, pattern: [B('alto', 'Split'), B('muto'), B('muto'), B('diverso', 'Colpo')], voce: true,
+      ...PR, bpm: 96, gruppo: 4, pattern: [B('alto', 'Split'), B('muto'), B('muto'), B('diverso', 'Colpo')],
       durataSerie: 40, recupero: 40, aumento: 4,
     },
   },

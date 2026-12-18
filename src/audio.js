@@ -252,16 +252,3 @@ export function colpoMetronomo(tra, livello = 'alto', tipo = 'click') {
   tonoMetro(t, SUONI_METRO[tipo] || SUONI_METRO.click)
 }
 
-// Parola breve detta a ritmo (non interrompe la parola precedente se è ancora in corso)
-export function diciBreve(testo) {
-  if (!voceDisponibile() || !testo) return
-  try {
-    const u = new SpeechSynthesisUtterance(testo)
-    u.lang = 'it-IT'
-    if (voceIt) u.voice = voceIt
-    u.rate = 1.35
-    u.volume = Math.max(0, Math.min(1, volume))
-    window.speechSynthesis.cancel()
-    window.speechSynthesis.speak(u)
-  } catch (e) { /* niente */ }
-}

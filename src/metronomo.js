@@ -49,10 +49,9 @@ export function creaMetronomo(imp, aggiorna) {
           orologio += ora - ultimo
           const pos = n % gruppo
           const b = imp.pattern[pos] || { s: 'alto' }
-          // programma il suono del prossimo battito con un po' di anticipo (la voce parte un po' prima)
+          // programma il suono del prossimo battito con un po' di anticipo
           if (programmato < n && prossimo < D && prossimo - orologio < 120) {
             audio.colpoMetronomo((prossimo - orologio) / 1000, b.s, suono)
-            if (imp.voce && b.p) audio.diciBreve(b.p)
             programmato = n
           }
           if (orologio >= prossimo && prossimo < D) {

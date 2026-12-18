@@ -7,7 +7,7 @@ React 18 + Vite 4, una sola pagina, nessun server. **Nessun dato salvato** (nien
 1. **Allenamento veloce** (con play): stimolo visibile 1", intervallo 1,2" tra uno stimolo e l'altro, serie 30", 3 serie, pausa 30".
 2. **Esercizi di tennis** (Imposta ›): risposta al servizio, leggi il servizio (esterno/corpo/T), dritto o rovescio, copertura del campo 1-6, spostamento laterale da fondo, attacca o resta, smorzata o pallonetto, spalle al campo, tempo di reazione.
 3. **Metronomo · esercizi pronti** (con play): scaletta (corpo libero) e palline e racchetta.
-4. **Metronomo manuale**: BPM 30-240, «Tocca il ritmo», gruppo di 1-8 battiti con suono per ogni gesto (alto = click/beep/legno, diverso = battito di mani, muto) e parola a voce facoltativa, serie a tempo o libera, recupero, aumento di BPM a ogni serie, BPM ±5 anche durante l'esercizio.
+4. **Metronomo manuale**: BPM 30-240, «Tocca il ritmo», gruppo di 1-8 battiti con suono per ogni gesto (alto = click/beep/legno, diverso = battito di mani, muto), serie a tempo o libera, recupero, aumento di BPM a ogni serie, BPM ±5 anche durante l'esercizio.
 5. **Funzioni cognitive**: 5 giochi (SART, Flanker, Stroop, cambio di compito, N-back) con testi «In campo» del tennis.
 6. **Crea il tuo esercizio**: tutte le modalità; le zone sono sul mezzo campo da tennis (1-2-3 vicino alla rete, 4-5-6 a fondo).
 

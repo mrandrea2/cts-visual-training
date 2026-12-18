@@ -31,7 +31,6 @@ function ridimensiona(pattern, n) {
 
 function Battiti({ m, set }) {
   const cambia = (i, patch) => set({ pattern: m.pattern.map((b, k) => (k === i ? { ...b, ...patch } : b)) })
-  const parole = m.pattern.some((b) => b.p)
   return (
     <>
       <Riga etichetta="Battiti nel gruppo" aiuto={m.gruppo === 1 ? 'Tutti i battiti uguali' : 'Ogni battito del gruppo può avere un suono diverso'}>
@@ -43,18 +42,13 @@ function Battiti({ m, set }) {
             <div key={i} className="battito-riga">
               <div className="battito-testa">
                 <span className={`pallino-metro ${b.s}`}>{i + 1}</span>
-                <input type="text" maxLength={14} value={b.p} placeholder="Gesto (es. Split, Colpo)"
+                <input type="text" maxLength={14} value={b.p} placeholder="Gesto scritto sullo schermo (es. Split)"
                   onChange={(e) => cambia(i, { p: e.target.value })} aria-label={`Gesto del battito ${i + 1}`} />
               </div>
               <Segmenti piccolo valore={b.s} onChange={(v) => cambia(i, { s: v })} opzioni={LIVELLI_METRO} />
             </div>
           ))}
         </div>
-      )}
-      {(m.gruppo > 1 || parole) && (
-        <Riga etichetta="Dì il gesto a voce" aiuto={parole ? 'La voce del telefono dice la parola scritta sul battito (sotto i 100 BPM va meglio)' : 'Scrivi una parola sui battiti per usarla'}>
-          <Interruttore valore={m.voce} onChange={(v) => set({ voce: v })} etichetta="Dì il gesto a voce" />
-        </Riga>
       )}
     </>
   )
