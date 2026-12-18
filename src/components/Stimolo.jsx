@@ -15,6 +15,36 @@ export function Forma({ id, colore, size = 100 }) {
   return <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true">{p}</svg>
 }
 
+// Freccia a tutto schermo: si allunga lungo la sua direzione per riempire lo schermo del telefono
+export function FrecciaGrande({ ang, colore }) {
+  const W = window.innerWidth
+  const H = window.innerHeight
+  const bw = W * 0.94
+  const bh = (H - 70) * 0.94 // lascia libera la fascia dei contatori in alto
+  const a = (ang * Math.PI) / 180
+  const sn = Math.abs(Math.sin(a))
+  const cs = Math.abs(Math.cos(a))
+  let larg = 0.92 * Math.min(bw, bh)
+  // lunghezza massima che sta nello schermo con questa larghezza
+  const lung = (w) => Math.min(sn > 1e-6 ? (bw - w * cs) / sn : Infinity, cs > 1e-6 ? (bh - w * sn) / cs : Infinity)
+  let L = lung(larg)
+  if (L < 1.15 * larg) {
+    // diagonali: si riduce la larghezza per tenere la forma di freccia
+    const r = sn > 0.3 && cs > 0.3 ? 1.5 : 1.15
+    larg = Math.min(bw / (r * sn + cs), bh / (r * cs + sn))
+    L = r * larg
+  }
+  const testa = Math.min(0.52 * larg, 0.55 * L)
+  const g = larg * 0.17
+  const y0 = -L / 2, y1 = y0 + testa, y2 = L / 2
+  const punti = [[0, y0], [larg / 2, y1], [g, y1], [g, y2], [-g, y2], [-g, y1], [-larg / 2, y1]].map((p) => p.join(',')).join(' ')
+  return (
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+      <polygon points={punti} fill={colore} transform={`translate(${W / 2} ${70 + (H - 70) / 2}) rotate(${ang})`} />
+    </svg>
+  )
+}
+
 export function Freccia({ ang, colore, size = 100 }) {
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} style={{ transform: `rotate(${ang}deg)` }} aria-hidden="true">
@@ -103,8 +133,8 @@ export default function Stimolo({ st, imp }) {
       )
     case 'freccia':
       return (
-        <div className="stim-pos" style={stilePos}>
-          <Freccia ang={st.dir.ang} colore={st.colore.hex} size={`${vmin * 1.15}vmin`} />
+        <div className="stim-freccia">
+          <FrecciaGrande ang={st.dir.ang} colore={st.colore.hex} />
           {imp.mostraTesto && <div className="stim-etichetta">{st.dir.nome}</div>}
         </div>
       )

@@ -1,5 +1,5 @@
 // Cache dei soli file dell'app (pagine, script, immagini) per usarla anche offline.
-const CACHE = 'cts-visual-v1'
+const CACHE = 'cts-visual-v2'
 self.addEventListener('install', (e) => { self.skipWaiting() })
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== CACHE).map((x) => caches.delete(x)))).then(() => self.clients.claim()))

@@ -310,7 +310,7 @@ export function creaMotore(imp, aggiorna) {
     avvia,
     ferma: () => { stop = true },
     pausa: () => { pausa = true; audio.zittisci(); mostra({ inPausa: true }) },
-    riprendi: () => { pausa = false; mostra({ inPausa: false }) },
+    riprendi: () => { audio.riprendiAudio(); pausa = false; mostra({ inPausa: false }) },
     tocca: () => {
       if (!tocco || pausa) return
       const ora = performance.now()

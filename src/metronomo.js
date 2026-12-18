@@ -114,7 +114,7 @@ export function creaMetronomo(imp, aggiorna) {
     avvia,
     ferma: () => { stop = true },
     pausa: () => { pausa = true; mostra({ inPausa: true }) },
-    riprendi: () => { pausa = false; mostra({ inPausa: false }) },
+    riprendi: () => { audio.riprendiAudio(); pausa = false; mostra({ inPausa: false }) },
     // cambia i BPM durante l'esercizio (vale anche per le serie successive)
     cambia: (delta) => {
       const nuovo = Math.max(30, Math.min(300, bpm + delta))

@@ -498,3 +498,8 @@ button { user-select: none; -webkit-user-select: none; }
 .istruzioni { background: var(--carta); border-radius: var(--raggio); padding: 14px 16px; margin-top: 8px; }
 .istruzioni ol { margin: 6px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 16.5px; line-height: 1.4; }
 .istruzioni p { margin: 0; font-size: 16px; color: var(--tenue); }
+
+/* frecce a tutto schermo */
+.stim-freccia { position: absolute; inset: 0; display: grid; place-items: center; }
+.stim-freccia svg { filter: drop-shadow(0 0 2vmin rgba(0,0,0,.35)); }
+.stim-freccia .stim-etichetta { position: absolute; bottom: calc(env(safe-area-inset-bottom) + 24px); left: 0; right: 0; text-align: center; }

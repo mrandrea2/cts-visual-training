@@ -5,7 +5,7 @@ import { MetronomoImpostazioni, MetronomoEsecuzione, MetronomoFine, IconaMetrono
 import { GIOCHI, GIO } from './giochi.js'
 import Gioco from './components/Gioco.jsx'
 import { creaMotore } from './motore.js'
-import { sbloccaAudio, impostaVolume, zittisci } from './audio.js'
+import { sbloccaAudio, impostaVolume, zittisci, fermaSottofondo } from './audio.js'
 import Impostazioni from './components/Impostazioni.jsx'
 import Esecuzione from './components/Esecuzione.jsx'
 import Risultati from './components/Risultati.jsx'
@@ -406,6 +406,7 @@ export default function App() {
     wake.current = null
     if (document.fullscreenElement) { try { await document.exitFullscreen() } catch (e) { /* niente */ } }
     zittisci()
+    fermaSottofondo()
     setRis(r)
     setSchermata('fine')
   }
@@ -454,6 +455,7 @@ export default function App() {
     wake.current = null
     if (document.fullscreenElement) { try { await document.exitFullscreen() } catch (e) { /* niente */ } }
     zittisci()
+    fermaSottofondo()
     setMris(r)
     setSchermata('mfine')
   }

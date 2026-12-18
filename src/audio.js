@@ -3,6 +3,7 @@ let ctx = null
 let master = null
 let volume = 0.8
 let voceIt = null
+let rumore = null
 
 export function impostaVolume(v) {
   volume = v
@@ -10,17 +11,60 @@ export function impostaVolume(v) {
 }
 
 // Va chiamata al tocco di "Avvia": i telefoni sbloccano l'audio solo dopo un gesto.
+// Audio "di sottofondo" muto: sui telefoni (soprattutto con l'app installata e con l'interruttore
+// silenzioso) tiene aperta la sessione audio, così i suoni del metronomo escono sempre.
+let muto = null
+function wavMuto() {
+  const n = 8000
+  const buf = new ArrayBuffer(44 + n)
+  const v = new DataView(buf)
+  const w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)) }
+  w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true)
+  v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true)
+  w(36, 'data'); v.setUint32(40, n, true)
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128)
+  return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }))
+}
+function avviaMuto() {
+  try {
+    if (!muto) {
+      muto = new Audio(wavMuto())
+      muto.loop = true
+      muto.setAttribute('playsinline', '')
+      muto.volume = 0.01
+    }
+    const p = muto.play()
+    if (p && p.catch) p.catch(() => {})
+  } catch (e) { /* niente */ }
+}
+export function fermaSottofondo() {
+  try { muto?.pause() } catch (e) { /* niente */ }
+}
+
+export function riprendiAudio() {
+  try { if (ctx && ctx.state !== 'running') ctx.resume() } catch (e) { /* niente */ }
+}
+
+// Va chiamata al tocco di "Avvia": i telefoni sbloccano l'audio solo dopo un gesto.
 export function sbloccaAudio() {
   try {
+    // iPhone: suona anche con l'interruttore silenzioso e nell'app installata
+    if (navigator.audioSession) navigator.audioSession.type = 'playback'
+  } catch (e) { /* niente */ }
+  avviaMuto()
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext
+    if (!AC) return
+    // un contesto chiuso o rimasto bloccato dopo che l'app è andata in background si ricrea
+    if (ctx && ctx.state === 'closed') ctx = null
     if (!ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext
-      if (!AC) return
-      ctx = new AC()
+      ctx = new AC({ latencyHint: 'interactive' })
       master = ctx.createGain()
       master.gain.value = volume
       master.connect(ctx.destination)
+      rumore = null
     }
-    if (ctx.state === 'suspended') ctx.resume()
+    if (ctx.state !== 'running') ctx.resume()
     // buffer muto per sbloccare iOS
     const b = ctx.createBuffer(1, 1, 22050)
     const s = ctx.createBufferSource()
@@ -29,6 +73,11 @@ export function sbloccaAudio() {
     s.start(0)
   } catch (e) { /* audio non disponibile */ }
   preparaVoce()
+}
+
+if (typeof document !== 'undefined') {
+  // tornando nell'app (dopo blocco schermo o un'altra app) l'audio riparte
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') riprendiAudio() })
 }
 
 function scegliVoce() {
@@ -154,7 +203,6 @@ function tonoMetro(t, s) {
   o.start(t)
   o.stop(t + s.d + 0.02)
 }
-let rumore = null
 function battitoMani(t) {
   if (!rumore) {
     const n = Math.floor(ctx.sampleRate * 0.25)
@@ -198,6 +246,7 @@ function battitoMani(t) {
 }
 export function colpoMetronomo(tra, livello = 'alto', tipo = 'click') {
   if (!ctx || !master || tipo === 'off' || livello === 'muto') return
+  if (ctx.state !== 'running') riprendiAudio()
   const t = ctx.currentTime + Math.max(0, tra)
   if (livello === 'diverso') return battitoMani(t)
   tonoMetro(t, SUONI_METRO[tipo] || SUONI_METRO.click)
