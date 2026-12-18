@@ -4,7 +4,7 @@ Web app per smartphone di visual training per il tennis, rifatta dalla versione 
 React 18 + Vite 4, una sola pagina, nessun server. **Nessun dato salvato** (niente localStorage né cookie). Firma solo «Creato da Andrea Bertelli».
 
 ## Home
-1. **Allenamento veloce** (con play): stimolo visibile 1", intervallo 1,2" tra uno stimolo e l'altro, serie 25", 3 serie, pausa 30".
+1. **Allenamento veloce** (con play): stimolo visibile 1", intervallo 1,2" tra uno stimolo e l'altro, serie 30", 3 serie, pausa 30".
 2. **Esercizi di tennis** (Imposta ›): risposta al servizio, leggi il servizio (esterno/corpo/T), dritto o rovescio, copertura del campo 1-6, spostamento laterale da fondo, attacca o resta, smorzata o pallonetto, spalle al campo, tempo di reazione.
 3. **Metronomo · esercizi pronti** (con play): scaletta (corpo libero) e palline e racchetta.
 4. **Metronomo manuale**: BPM 30-240, «Tocca il ritmo», battito forte 1 su 2/3/4, serie a tempo o libera, recupero, aumento di BPM a ogni serie, BPM ±5 anche durante l'esercizio.

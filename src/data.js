@@ -129,7 +129,7 @@ export const DEFAULT = {
   schermoIntero: true,
 }
 
-const TEMPI_PRONTI = { durataSerie: 25, durata: 1, intMin: 1.2, intMax: 1.2, serie: 3, recupero: 30, countdown: 3, suono: 'off' }
+const TEMPI_PRONTI = { durataSerie: 30, durata: 1, intMin: 1.2, intMax: 1.2, serie: 3, recupero: 30, countdown: 3, suono: 'off' }
 
 // Allenamento veloce: si tocca e parte (volendo si modificano)
 export const VELOCI = [
