@@ -534,3 +534,4 @@ button { user-select: none; -webkit-user-select: none; }
 .as-valori b { font-family: var(--titolo); font-size: 22px; color: #fff; }
 .as-costo { display: flex; align-items: center; gap: 14px; margin: 12px 0; padding: 12px 14px; border: 2px solid var(--oro); border-radius: var(--raggio); font-size: 15px; line-height: 1.35; }
 .as-num { font-family: var(--titolo); font-size: 40px; font-weight: 800; color: var(--oro); white-space: nowrap; }
+.modo-card.largo { grid-column: 1 / -1; border: 2px solid var(--oro); }

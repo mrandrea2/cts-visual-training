@@ -16,6 +16,9 @@ import { Freccia, Forma } from './components/Stimolo.jsx'
 function IconaModo({ id }) {
   const s = 30
   switch (id) {
+    case 'misto': return (
+      <svg viewBox="0 0 30 30" width={s} height={s}><rect x="2" y="2" width="12" height="12" rx="2" fill="#E53935" /><path d="M22 2l7 7h-4v5h-6V9h-4z" fill="#EEE300" /><circle cx="8" cy="22" r="6" fill="#29B6F6" /><text x="22" y="28" textAnchor="middle" fontSize="13" fontWeight="900" fill="#fff" fontFamily="inherit">3</text></svg>
+    )
     case 'colori': return (
       <svg viewBox="0 0 30 30" width={s} height={s}><circle cx="10" cy="11" r="7" fill="#E53935" /><circle cx="20" cy="11" r="7" fill="#FFD200" opacity=".95" /><circle cx="15" cy="20" r="7" fill="#1E5BC6" opacity=".95" /></svg>
     )
@@ -267,7 +270,7 @@ function Home({ onVia, onApri, onModo, onGioco, record, onMetroVia, onMetroApri,
             <h3>{g.nome}</h3>
             <div className="modi">
               {MODI.filter((m) => m.gruppo === g.id).map((m) => (
-                <button key={m.id} type="button" className="modo-card" onClick={() => onModo(m.id)}>
+                <button key={m.id} type="button" className={`modo-card ${m.id === "misto" ? "largo" : ""}`} onClick={() => onModo(m.id)}>
                   <IconaModo id={m.id} />
                   <span className="modo-nome">{m.nome}</span>
                   <span className="modo-desc">{m.desc}</span>
@@ -339,6 +342,7 @@ export default function App() {
     const extra = id === 'audio' ? { suono: 'voce', direzioni: ['sx', 'dx', 'su', 'giu'] } : {}
     if (id === 'gonogo') extra.azioni = { verde: 'VAI', rosso: 'FERMA' }
     if (id === 'memoria') extra.zone = [1, 2, 3, 4, 5, 6]
+    if (id === 'misto') Object.assign(extra, { mix: ['frecce', 'colori', 'zone'], direzioni: ['sx', 'dx', 'su-sx', 'su-dx'], zone: [1, 3, 4, 6] })
     // proposta di partenza per ogni modalità
     const tempi = { durataSerie: 30, durata: 0.8, intMin: 1, intMax: 2, serie: 3, recupero: 30 }
     if (id === 'audio') tempi.intMax = 2.5

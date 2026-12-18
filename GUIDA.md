@@ -29,3 +29,6 @@ Tasto «Installa l'app» in home: su Android/Chrome apre l'installazione, su iPh
 ## Risultati dei giochi
 Grafico «Velocità nel tempo»: tempo di reazione di ogni tocco giusto, andamento (media di 5 tocchi), errori e tocco subito dopo un errore. Sotto: primo terzo contro ultimo terzo (calo o crescita, soglia 25 ms), velocità dopo un errore rispetto a dopo una risposta giusta, errori di fila.
 Stroop: confronto parola e colore uguali / diversi (tempo, precisione), costo del trucco in ms e %, errori in cui si è seguita la parola, trucco dopo trucco (adattamento), costo nella prima e seconda metà.
+
+## Mix di stimoli
+In «Crea il tuo esercizio», prima scheda: si scelgono i tipi da mescolare (frecce, colori, zone, numeri e simboli, Go/No-Go, Stroop, periferica, solo voce) e ognuno ha le sue impostazioni; a ogni comparsa se ne pesca uno a caso. Con risposta al tocco i risultati mostrano il tempo medio per tipo.

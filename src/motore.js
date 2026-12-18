@@ -131,6 +131,14 @@ export function generaStimolo(imp, prec) {
       st = base(imp, imp.audioFonte, prec)
       st.soloAudio = true
       break
+    case 'misto': {
+      // a ogni stimolo si pesca uno dei tipi scelti, con le sue impostazioni
+      const tipi = imp.mix.length ? imp.mix : ['colori']
+      const tipo = tipi[Math.floor(Math.random() * tipi.length)]
+      st = generaStimolo({ ...imp, modo: tipo }, prec && prec.modoMix === tipo ? prec : null)
+      if (st) st.modoMix = tipo
+      break
+    }
     default:
       st = null
   }
@@ -264,11 +272,12 @@ export function creaMotore(imp, aggiorna) {
           } else {
             const st = generaStimolo(imp, prec)
             prec = st
-            corrente = { serie: s, indice: i, nome: st.nome, nogo: !!st.nogo, conflitto: !!st.conflitto, t0: performance.now(), esito: null }
+            corrente = { serie: s, indice: i, nome: st.nome, tipoMix: st.modoMix, nogo: !!st.nogo, conflitto: !!st.conflitto, t0: performance.now(), esito: null }
             const rif = corrente
             mostra({ fase: 'stimolo', stimolo: st, indice: i, feedback: null })
             requestAnimationFrame(() => { rif.t0 = performance.now() })
-            audio.suonaStimolo(st, imp.suono)
+            // nel Mix gli stimoli «solo voce» si dicono sempre a voce, qualunque sia il suono scelto
+            audio.suonaStimolo(st, st.soloAudio && imp.modo === 'misto' ? (imp.suono === 'voce_beep' ? 'voce_beep' : 'voce') : imp.suono)
             vibra()
             // resta visibile per la sua durata; se la durata arriva al prossimo stimolo, resta fino a lì
             const prossimo = i < tempi.length ? tempi[i] : fineSerie

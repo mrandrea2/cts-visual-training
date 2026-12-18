@@ -1,3 +1,5 @@
+const NOMI_TIPO = { frecce: 'Frecce', colori: 'Colori', zone: 'Zone', simboli: 'Numeri e simboli', gonogo: 'Go / No-Go', stroop: 'Stroop', periferica: 'Periferica', audio: 'Solo voce' }
+
 function media(a) { return a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null }
 
 export default function Risultati({ ris, titolo, onRipeti, onModifica, onHome }) {
@@ -13,6 +15,11 @@ export default function Risultati({ ris, titolo, onRipeti, onModifica, onHome })
     const r = registro.filter((x) => x.serie === i + 1)
     return { serie: i + 1, n: r.length, media: media(r.filter((x) => x.esito === 'ok' && x.rt != null).map((x) => x.rt)) }
   }).filter((x) => x.n > 0)
+
+  const perTipo = imp.modo === 'misto' ? (imp.mix || []).map((t) => {
+    const r = registro.filter((x) => x.tipoMix === t)
+    return { tipo: t, n: r.length, media: media(r.filter((x) => x.esito === 'ok' && x.rt != null).map((x) => x.rt)) }
+  }).filter((x) => x.n > 0) : []
 
   return (
     <div className="pagina">
@@ -30,8 +37,8 @@ export default function Risultati({ ris, titolo, onRipeti, onModifica, onHome })
         {tocco && <div className="numero"><span>{rt.length ? Math.min(...rt) : '–'}</span><small>ms migliore</small></div>}
         {tocco && <div className="numero"><span>{mancate}</span><small>mancate</small></div>}
         {tocco && <div className="numero"><span>{anticipi}</span><small>anticipi</small></div>}
-        {tocco && imp.modo === 'gonogo' && <div className="numero"><span>{errori}/{nogo.length}</span><small>errori No-Go</small></div>}
-        {tocco && imp.modo === 'gonogo' && <div className="numero"><span>{go.length ? Math.round((go.filter((r) => r.esito === 'ok').length / go.length) * 100) : 0}%</span><small>GO presi</small></div>}
+        {tocco && nogo.length > 0 && <div className="numero"><span>{errori}/{nogo.length}</span><small>errori No-Go</small></div>}
+        {tocco && nogo.length > 0 && <div className="numero"><span>{go.length ? Math.round((go.filter((r) => r.esito === 'ok').length / go.length) * 100) : 0}%</span><small>GO presi</small></div>}
       </div>
 
       <div className="azioni-fine">
@@ -39,6 +46,17 @@ export default function Risultati({ ris, titolo, onRipeti, onModifica, onHome })
         <button type="button" className="btn-secondario" onClick={onModifica}>Modifica impostazioni</button>
         <button type="button" className="btn-testo" onClick={onHome}>Home</button>
       </div>
+
+      {tocco && imp.modo === 'misto' && perTipo.length > 1 && (
+        <section className="sezione">
+          <h2>Per tipo di stimolo</h2>
+          <div className="tabella">
+            {perTipo.map((p) => (
+              <div key={p.tipo} className="tab-riga"><span>{NOMI_TIPO[p.tipo] || p.tipo} · {p.n}</span><span>{p.media != null ? `${p.media} ms` : '–'}</span></div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {tocco && perSerie.length > 1 && (
         <section className="sezione">

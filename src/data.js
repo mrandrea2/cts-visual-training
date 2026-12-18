@@ -43,6 +43,7 @@ export const FOR = Object.fromEntries(FORME.map((f) => [f.id, f]))
 export const LETTERE = 'ABCDEFGHILMNOPRSTUVZ'.split('')
 
 export const MODI = [
+  { id: 'misto', gruppo: 'mix', nome: 'Mix di stimoli', desc: 'Scegli tu cosa mescolare: frecce, colori, zone, numeri, Go/No-Go, Stroop, periferica, voce' },
   { id: 'colori', gruppo: 'reattivita', nome: 'Colori', desc: "Ogni colore è un'azione" },
   { id: 'frecce', gruppo: 'reattivita', nome: 'Frecce', desc: 'Direzione dello spostamento' },
   { id: 'zone', gruppo: 'reattivita', nome: 'Zone del campo', desc: 'Zone 1-6 sul campo da tennis' },
@@ -54,6 +55,7 @@ export const MODI = [
   { id: 'audio', gruppo: 'percezione', nome: 'Solo audio', desc: 'Comandi sonori, senza guardare' },
 ]
 export const GRUPPI = [
+  { id: 'mix', nome: 'Tutto insieme' },
   { id: 'reattivita', nome: 'Reattività' },
   { id: 'frontali', nome: 'Cognitivi in movimento' },
   { id: 'percezione', nome: 'Percezione e ascolto' },
@@ -71,6 +73,7 @@ export const SUONI = [
 export const DEFAULT = {
   modo: 'colori',
   // stimoli
+  mix: ['frecce', 'colori', 'zone'], // tipi mescolati nel Mix di stimoli
   colori: ['rosso', 'blu', 'giallo', 'verde'],
   azioni: {},
   direzioni: ['sx', 'dx', 'su-sx', 'su-dx'],
@@ -241,7 +244,11 @@ export function numeroStimoli(imp) {
   return Math.max(1, Math.floor((imp.durataSerie - 0.3 - primo) / passo) + 1)
 }
 
+// Tipi che si possono mescolare nel Mix (la memoria di sequenza no: ha un ritmo tutto suo)
+export const TIPI_MIX = ['frecce', 'colori', 'zone', 'simboli', 'gonogo', 'stroop', 'periferica', 'audio']
+
 export function problema(imp) {
+  if (imp.modo === 'misto' && !imp.mix.length) return 'Scegli almeno un tipo di stimolo da mescolare.'
   if (numeroStimoli(imp) < 1) {
     return imp.modo === 'memoria'
       ? `Una sequenza dura circa ${Math.ceil(cicloMemoria(imp))} s: allunga la serie o accorcia la sequenza.`
