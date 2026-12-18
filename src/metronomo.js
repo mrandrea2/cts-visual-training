@@ -12,6 +12,7 @@ export function creaMetronomo(imp, aggiorna) {
   const inizio = performance.now()
   const libero = !imp.durataSerie
   const suono = imp.suonoM
+  const gruppo = Math.max(1, imp.gruppo || 1)
 
   const mostra = (patch) => { vista = { ...vista, ...patch }; aggiorna(vista) }
 
@@ -46,16 +47,18 @@ export function creaMetronomo(imp, aggiorna) {
         const ora = performance.now()
         if (!pausa) {
           orologio += ora - ultimo
-          const forte = imp.accento > 0 && n % imp.accento === 0
-          // programma il suono del prossimo battito con un po' di anticipo
+          const pos = n % gruppo
+          const b = imp.pattern[pos] || { s: 'medio' }
+          // programma il suono del prossimo battito con un po' di anticipo (la voce parte un po' prima)
           if (programmato < n && prossimo < D && prossimo - orologio < 120) {
-            audio.colpoMetronomo((prossimo - orologio) / 1000, forte, suono)
+            audio.colpoMetronomo((prossimo - orologio) / 1000, b.s, suono)
+            if (imp.voce && b.p) audio.diciBreve(b.p)
             programmato = n
           }
           if (orologio >= prossimo && prossimo < D) {
             n++
-            mostra({ fase: 'lavoro', battito: imp.accento > 0 ? ((n - 1) % imp.accento) + 1 : n, n, forte, colpo: n })
-            if (imp.vibrazione && navigator.vibrate) navigator.vibrate(forte ? 60 : 30)
+            mostra({ fase: 'lavoro', battito: gruppo > 1 ? pos + 1 : n, n, livello: b.s, parola: b.p || '', colpo: n })
+            if (imp.vibrazione && navigator.vibrate && b.s !== 'muto') navigator.vibrate(b.s === 'alto' || b.s === 'doppio' ? 60 : 30)
             prossimo += 60000 / bpm
           }
           const sec = libero ? Math.floor(orologio / 1000) : Math.max(0, Math.ceil((D - orologio) / 1000))

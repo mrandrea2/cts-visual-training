@@ -255,9 +255,24 @@ export function stimaDurata(imp) {
 }
 
 // ---------- Metronomo ----------
+// Ogni battito di un gruppo ha il suo suono (alto, medio, basso, doppio, muto) e, se serve, una parola.
+export const LIVELLI_METRO = [
+  { id: 'alto', nome: 'Alto' },
+  { id: 'medio', nome: 'Medio' },
+  { id: 'basso', nome: 'Basso' },
+  { id: 'doppio', nome: 'Doppio' },
+  { id: 'muto', nome: 'Muto' },
+]
+const B = (s, p = '') => ({ s, p })
+export function patternBase(n) {
+  return Array.from({ length: n }, (_, i) => B(n > 1 && i === 0 ? 'alto' : 'medio'))
+}
+
 export const MET_DEFAULT = {
   bpm: 120, // battiti al minuto
-  accento: 4, // battito forte ogni N (0 = nessuno)
+  gruppo: 4, // battiti in un gruppo (1 = tutti uguali)
+  pattern: patternBase(4),
+  voce: false, // dice la parola dei battiti che ne hanno una
   durataSerie: 30, // 0 = libera, fino a Stop
   serie: 4,
   recupero: 45,
@@ -270,8 +285,9 @@ export const MET_DEFAULT = {
   schermoIntero: true,
 }
 
-const SC = { durataSerie: 20, serie: 5, recupero: 40, aumento: 5, accento: 0 }
-const PR = { durataSerie: 30, serie: 4, recupero: 30, aumento: 5, accento: 0 }
+const UNO = { gruppo: 1, pattern: [B('medio')] }
+const SC = { durataSerie: 20, serie: 5, recupero: 40, aumento: 5, ...UNO }
+const PR = { durataSerie: 30, serie: 4, recupero: 30, aumento: 5, ...UNO }
 
 // Esercizi a tempo di metronomo già impostati: si toccano e partono
 export const METRONOMO = [
@@ -284,32 +300,32 @@ export const METRONOMO = [
   {
     id: 'due-dentro', gruppo: 'scaletta',
     nome: 'Scaletta · due appoggi dentro',
-    desc: 'Tutti e due i piedi in ogni quadrato (destro, sinistro): un appoggio a ogni battito.',
-    imp: { ...SC, bpm: 180 },
+    desc: 'Tutti e due i piedi in ogni quadrato. Suono ALTO = primo piede, MEDIO = secondo piede.',
+    imp: { ...SC, bpm: 180, gruppo: 2, pattern: [B('alto'), B('medio')] },
   },
   {
     id: 'laterale', gruppo: 'scaletta',
     nome: 'Scaletta laterale · dentro-dentro-fuori-fuori',
-    desc: 'Di fianco alla scaletta: due appoggi dentro e due fuori. Il battito forte è il primo appoggio dentro.',
-    imp: { ...SC, bpm: 150, accento: 4 },
+    desc: 'Di fianco alla scaletta. Suono ALTO e MEDIO = i due appoggi dentro, suono BASSO = i due appoggi fuori.',
+    imp: { ...SC, bpm: 150, gruppo: 4, pattern: [B('alto'), B('medio'), B('basso'), B('basso')] },
   },
   {
     id: 'ickey', gruppo: 'scaletta',
     nome: 'Scaletta · Ickey shuffle',
-    desc: 'Dentro-dentro-fuori, alternando il lato: tre appoggi per quadrato, il battito forte è il primo.',
-    imp: { ...SC, bpm: 150, accento: 3 },
+    desc: 'Dentro-dentro-fuori, alternando il lato. Suono ALTO e MEDIO = dentro, suono BASSO = fuori.',
+    imp: { ...SC, bpm: 150, gruppo: 3, pattern: [B('alto'), B('medio'), B('basso')] },
   },
   {
     id: 'crossover', gruppo: 'scaletta',
     nome: 'Scaletta · passo incrociato',
-    desc: 'Di lato, il piede esterno incrocia davanti ed entra nel quadrato, poi l\u2019altro esce: come nel recupero laterale.',
-    imp: { ...SC, bpm: 130, accento: 2 },
+    desc: 'Di lato. Suono ALTO = il piede esterno incrocia davanti ed entra, suono BASSO = l\u2019altro piede esce.',
+    imp: { ...SC, bpm: 130, gruppo: 2, pattern: [B('alto'), B('basso')] },
   },
   {
     id: 'saltelli', gruppo: 'scaletta',
-    nome: 'Scaletta · saltelli piedi pari',
-    desc: 'Piedi pari, un salto in ogni quadrato a ogni battito: contatti brevi, sulle punte.',
-    imp: { ...SC, bpm: 130 },
+    nome: 'Scaletta · saltelli dentro e fuori',
+    desc: 'Piedi pari. Suono ALTO = salto dentro il quadrato, suono BASSO = salto fuori a gambe divaricate.',
+    imp: { ...SC, bpm: 120, gruppo: 2, pattern: [B('alto', 'Dentro'), B('basso', 'Fuori')] },
   },
   {
     id: 'piatto', gruppo: 'racchetta',
@@ -326,8 +342,8 @@ export const METRONOMO = [
   {
     id: 'alternato', gruppo: 'racchetta',
     nome: 'Palleggio alternato · dritto e rovescio del piatto',
-    desc: 'Verso l\u2019alto, girando la racchetta a ogni colpo. Battito forte = faccia del dritto.',
-    imp: { ...PR, bpm: 66, accento: 2 },
+    desc: 'Verso l\u2019alto, girando la racchetta a ogni colpo. Suono ALTO = faccia del dritto, suono BASSO = faccia del rovescio.',
+    imp: { ...PR, bpm: 66, gruppo: 2, pattern: [B('alto', 'Dritto'), B('basso', 'Rovescio')], voce: true },
   },
   {
     id: 'muro', gruppo: 'racchetta',
@@ -338,8 +354,11 @@ export const METRONOMO = [
   {
     id: 'shadow', gruppo: 'racchetta',
     nome: 'Shadow tennis a tempo',
-    desc: 'Con la racchetta in mano: battito forte = split step, poi due passi di aggiustamento e colpo simulato sul quarto battito.',
-    imp: { ...PR, bpm: 96, accento: 4, durataSerie: 40, recupero: 40, aumento: 4 },
+    desc: 'Racchetta in mano. Suono ALTO = split step, due suoni BASSI = passi di aggiustamento, suono DOPPIO = colpo simulato.',
+    imp: {
+      ...PR, bpm: 96, gruppo: 4, pattern: [B('alto', 'Split'), B('basso'), B('basso'), B('doppio', 'Colpo')], voce: true,
+      durataSerie: 40, recupero: 40, aumento: 4,
+    },
   },
 ]
 export const GRUPPI_METRO = [

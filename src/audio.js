@@ -135,25 +135,49 @@ export function suonaStimolo(st, suono) {
 
 // ---------- Metronomo ----------
 // Colpo programmato con il clock audio (preciso anche se lo schermo rallenta). "tra" = secondi da adesso.
+// livello: alto (acuto e forte), medio, basso (grave), doppio (due colpi ravvicinati), muto.
 const SUONI_METRO = {
-  click: { f: 1900, fa: 2700, d: 0.035, d2: 0.05, tipo: 'square', g: 0.45 },
-  beep: { f: 880, fa: 1320, d: 0.07, d2: 0.1, tipo: 'sine', g: 0.9 },
-  legno: { f: 1050, fa: 1600, d: 0.05, d2: 0.06, tipo: 'triangle', g: 1 },
+  click: { f: 1900, d: 0.035, tipo: 'square', g: 0.45 },
+  beep: { f: 880, d: 0.08, tipo: 'sine', g: 0.9 },
+  legno: { f: 1050, d: 0.055, tipo: 'triangle', g: 1 },
 }
-export function colpoMetronomo(tra, forte, tipo = 'click') {
-  if (!ctx || !master || tipo === 'off') return
-  const s = SUONI_METRO[tipo] || SUONI_METRO.click
-  const t = ctx.currentTime + Math.max(0, tra)
+const LIVELLI = { alto: { k: 1.45, g: 1.3, d: 1.4 }, medio: { k: 1, g: 1, d: 1 }, basso: { k: 0.55, g: 1.15, d: 1.5 } }
+function colpo(t, s, l) {
   const o = ctx.createOscillator()
   const g = ctx.createGain()
-  const d = forte ? s.d2 : s.d
+  const d = s.d * l.d
   o.type = s.tipo
-  o.frequency.setValueAtTime(forte ? s.fa : s.f, t)
+  o.frequency.setValueAtTime(s.f * l.k, t)
   g.gain.setValueAtTime(0.0001, t)
-  g.gain.exponentialRampToValueAtTime(forte ? Math.min(1, s.g * 1.25) : s.g, t + 0.004)
+  g.gain.exponentialRampToValueAtTime(Math.min(1, s.g * l.g), t + 0.004)
   g.gain.exponentialRampToValueAtTime(0.0001, t + d)
   o.connect(g)
   g.connect(master)
   o.start(t)
   o.stop(t + d + 0.02)
+}
+export function colpoMetronomo(tra, livello = 'medio', tipo = 'click') {
+  if (!ctx || !master || tipo === 'off' || livello === 'muto') return
+  const s = SUONI_METRO[tipo] || SUONI_METRO.click
+  const t = ctx.currentTime + Math.max(0, tra)
+  if (livello === 'doppio') {
+    colpo(t, s, LIVELLI.alto)
+    colpo(t + 0.075, s, LIVELLI.alto)
+    return
+  }
+  colpo(t, s, LIVELLI[livello] || LIVELLI.medio)
+}
+
+// Parola breve detta a ritmo (non interrompe la parola precedente se è ancora in corso)
+export function diciBreve(testo) {
+  if (!voceDisponibile() || !testo) return
+  try {
+    const u = new SpeechSynthesisUtterance(testo)
+    u.lang = 'it-IT'
+    if (voceIt) u.voice = voceIt
+    u.rate = 1.35
+    u.volume = Math.max(0, Math.min(1, volume))
+    window.speechSynthesis.cancel()
+    window.speechSynthesis.speak(u)
+  } catch (e) { /* niente */ }
 }

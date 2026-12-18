@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { stimaMetronomo } from '../data.js'
+import { stimaMetronomo, LIVELLI_METRO, patternBase } from '../data.js'
 import { Sezione, Riga, Segmenti, Stepper, Interruttore, Cursore } from './Controlli.jsx'
 
 const virgola = (v) => String(v).replace('.', ',')
@@ -20,14 +20,51 @@ export function IconaMetronomo({ size = 30, colore = '#EEE300' }) {
   )
 }
 
-export function testoAccento(a) {
-  return a ? `accento ogni ${a}` : 'senza accento'
+const NOME_LIV = Object.fromEntries(LIVELLI_METRO.map((l) => [l.id, l.nome]))
+
+// Cambia quanti battiti ci sono nel gruppo, tenendo quelli già scelti
+function ridimensiona(pattern, n) {
+  if (n === 1) return [{ s: 'medio', p: '' }]
+  const base = patternBase(n)
+  return base.map((b, i) => (pattern[i] && !(pattern.length === 1 && i === 0) ? pattern[i] : b))
+}
+
+function Battiti({ m, set }) {
+  const cambia = (i, patch) => set({ pattern: m.pattern.map((b, k) => (k === i ? { ...b, ...patch } : b)) })
+  const parole = m.pattern.some((b) => b.p)
+  return (
+    <>
+      <Riga etichetta="Battiti nel gruppo" aiuto={m.gruppo === 1 ? 'Tutti i battiti uguali' : 'Ogni battito del gruppo può avere un suono diverso'}>
+        <Stepper valore={m.gruppo} min={1} max={8} onChange={(v) => set({ gruppo: v, pattern: ridimensiona(m.pattern, v) })} />
+      </Riga>
+      {m.gruppo > 1 && (
+        <div className="battiti">
+          {m.pattern.map((b, i) => (
+            <div key={i} className="battito-riga">
+              <div className="battito-testa">
+                <span className={`pallino-metro ${b.s}`}>{i + 1}</span>
+                <input type="text" maxLength={14} value={b.p} placeholder="Gesto (es. Split, Colpo)"
+                  onChange={(e) => cambia(i, { p: e.target.value })} aria-label={`Gesto del battito ${i + 1}`} />
+              </div>
+              <Segmenti piccolo valore={b.s} onChange={(v) => cambia(i, { s: v })} opzioni={LIVELLI_METRO} />
+            </div>
+          ))}
+        </div>
+      )}
+      {(m.gruppo > 1 || parole) && (
+        <Riga etichetta="Dì il gesto a voce" aiuto={parole ? 'La voce del telefono dice la parola scritta sul battito (sotto i 100 BPM va meglio)' : 'Scrivi una parola sui battiti per usarla'}>
+          <Interruttore valore={m.voce} onChange={(v) => set({ voce: v })} etichetta="Dì il gesto a voce" />
+        </Riga>
+      )}
+    </>
+  )
 }
 
 export function riassuntoMetronomo(m) {
   const serie = m.durataSerie ? `${m.serie} × ${m.durataSerie}" · pausa ${m.recupero}"` : 'serie libera'
   const piu = m.aumento && m.durataSerie && m.serie > 1 ? ` · +${m.aumento} BPM a serie` : ''
-  return `${m.bpm} BPM · ${serie}${piu}`
+  const suoni = m.gruppo > 1 ? ` · ${m.pattern.map((b) => NOME_LIV[b.s].toLowerCase()).join('-')}` : ''
+  return `${m.bpm} BPM${suoni} · ${serie}${piu}`
 }
 
 // Tocca il ritmo: calcola i BPM dagli ultimi tocchi
@@ -82,10 +119,10 @@ export function MetronomoImpostazioni({ m, set, voce, onIndietro, onAvvia }) {
           <Stepper valore={m.bpm} min={30} max={240} passo={1} onChange={(v) => set({ bpm: v })} formato={(v) => `${v} BPM`} />
         </Riga>
         <TapTempo onBpm={(b) => set({ bpm: b })} />
-        <Riga etichetta="Battito forte" aiuto="Il primo di ogni gruppo suona e si vede più forte">
-          <Segmenti valore={m.accento} onChange={(v) => set({ accento: v })}
-            opzioni={[{ id: 0, nome: 'No' }, { id: 2, nome: '1 su 2' }, { id: 3, nome: '1 su 3' }, { id: 4, nome: '1 su 4' }]} />
-        </Riga>
+      </Sezione>
+
+      <Sezione titolo="Suoni e gesti" nota="Un suono diverso per ogni gesto: ALTO acuto, MEDIO, BASSO grave, DOPPIO due colpi ravvicinati, MUTO nessun suono.">
+        <Battiti m={m} set={set} />
       </Sezione>
 
       <Sezione titolo="Tempi">
@@ -149,7 +186,7 @@ export function MetronomoEsecuzione({ stato, m, titolo, onPausa, onRiprendi, onR
   return (
     <div className="esecuzione metro-run">
       {m.lampo && fase === 'lavoro' && stato.colpo > 0 && (
-        <div key={stato.colpo} className={`lampo ${stato.forte ? 'forte' : ''}`}
+        <div key={stato.colpo} className={`lampo ${stato.livello || ''}`}
           style={{ animationDuration: `${Math.min(260, 36000 / (stato.bpm || 120))}ms` }} />
       )}
       {fase !== 'conto' && (
@@ -183,15 +220,17 @@ export function MetronomoEsecuzione({ stato, m, titolo, onPausa, onRiprendi, onR
 
       {fase === 'lavoro' && (
         <div className="grande-centro metro-centro">
-          {m.accento > 0 && (
+          {m.gruppo > 1 && (
             <div className="metro-punti" aria-hidden="true">
-              {Array.from({ length: m.accento }, (_, i) => (
-                <span key={i} className={`${stato.battito === i + 1 ? 'on' : ''} ${i === 0 ? 'primo' : ''}`} />
+              {m.pattern.map((b, i) => (
+                <span key={i} className={`${b.s} ${stato.battito === i + 1 ? 'on' : ''}`} />
               ))}
             </div>
           )}
-          <div className={`metro-num ${stato.forte ? 'forte' : ''}`}>{stato.battito || '·'}</div>
-          <div className="sotto">{m.accento > 0 ? `battito ${stato.n}` : 'battiti'}</div>
+          <div className={`metro-num ${stato.livello || ''}`}>{stato.battito || '·'}</div>
+          {stato.parola
+            ? <div className={`metro-parola ${stato.livello || ''}`}>{stato.parola}</div>
+            : <div className="sotto">{m.gruppo > 1 ? `battito ${stato.n}` : 'battiti'}</div>}
         </div>
       )}
 

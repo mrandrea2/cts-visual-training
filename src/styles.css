@@ -449,16 +449,11 @@ button { user-select: none; -webkit-user-select: none; }
 
 .metro-run { background: #03170E; }
 .lampo { position: absolute; inset: 0; background: rgba(255,255,255,.22); animation: lampo linear forwards; pointer-events: none; z-index: 0; }
-.lampo.forte { background: rgba(238,227,0,.55); }
 @keyframes lampo { from { opacity: 1; } to { opacity: 0; } }
 .metro-centro { z-index: 1; padding-bottom: 130px; }
 .metro-num { font-family: var(--titolo); font-size: 52vmin; font-weight: 800; line-height: .9; font-variant-numeric: tabular-nums; color: #fff; }
-.metro-num.forte { color: var(--oro); }
 .metro-punti { display: flex; gap: 14px; }
 .metro-punti span { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.15); }
-.metro-punti span.primo { box-shadow: 0 0 0 2px rgba(238,227,0,.6); }
-.metro-punti span.on { background: #fff; }
-.metro-punti span.on.primo { background: var(--oro); }
 .metro-bpm {
   position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 18px); z-index: 3;
   display: flex; align-items: center; justify-content: center; gap: 18px;
@@ -469,3 +464,41 @@ button { user-select: none; -webkit-user-select: none; }
 .metro-bpm button { background: rgba(255,255,255,.12); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .lampo { animation-duration: 120ms !important; } }
 @media (max-width: 360px) { .bpm-grande span { font-size: 68px; } .bpm-grande button { width: 64px; height: 64px; flex-basis: 64px; } }
+
+/* suoni del metronomo: alto giallo, medio bianco, basso azzurro, doppio arancio, muto grigio */
+:root { --m-alto: #EEE300; --m-medio: #FFFFFF; --m-basso: #29B6F6; --m-doppio: #FF8A00; --m-muto: #6E8A7B; }
+.lampo.alto { background: rgba(238,227,0,.55); }
+.lampo.basso { background: rgba(41,182,246,.38); }
+.lampo.doppio { background: rgba(255,138,0,.5); }
+.lampo.muto { background: transparent; }
+.metro-num.alto { color: var(--m-alto); }
+.metro-num.basso { color: var(--m-basso); }
+.metro-num.doppio { color: var(--m-doppio); }
+.metro-num.muto { color: var(--m-muto); }
+.metro-punti span { opacity: .3; }
+.metro-punti span.on { opacity: 1; transform: scale(1.25); }
+.metro-punti span.alto, .pallino-metro.alto { background: var(--m-alto); }
+.metro-punti span.medio, .pallino-metro.medio { background: var(--m-medio); }
+.metro-punti span.basso, .pallino-metro.basso { background: var(--m-basso); }
+.metro-punti span.doppio, .pallino-metro.doppio { background: var(--m-doppio); }
+.metro-punti span.muto, .pallino-metro.muto { background: var(--m-muto); }
+.metro-parola { font-family: var(--titolo); font-size: 13vmin; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; line-height: 1; color: #fff; }
+.metro-parola.alto { color: var(--m-alto); } .metro-parola.basso { color: var(--m-basso); } .metro-parola.doppio { color: var(--m-doppio); }
+
+.battiti { display: flex; flex-direction: column; gap: 12px; }
+.battito-riga { background: var(--notte); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.battito-testa { display: flex; align-items: center; gap: 10px; }
+.pallino-metro { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; display: grid; place-items: center; font-family: var(--titolo); font-weight: 800; font-size: 20px; color: #06281A; }
+.battito-testa input { flex: 1; min-width: 0; background: var(--carta); border: 1.5px solid transparent; border-radius: 10px; color: #fff; padding: 10px 12px; font-size: 16px; }
+.battito-testa input:focus { outline: none; border-color: var(--oro); }
+.battito-riga .segmenti { background: var(--carta); }
+.battito-riga .segmenti button { font-size: 16px; min-height: 44px; padding: 6px 4px; }
+
+/* installa l'app */
+.installa { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; text-align: left; border: 2px solid var(--oro); background: rgba(238,227,0,.08); color: #fff; border-radius: var(--raggio); padding: 12px 14px; }
+.installa b { font-family: var(--titolo); font-size: 22px; font-weight: 800; color: var(--oro); letter-spacing: .02em; display: block; }
+.installa small { color: var(--tenue); font-size: 15px; }
+.installa svg { flex: 0 0 auto; color: var(--oro); }
+.istruzioni { background: var(--carta); border-radius: var(--raggio); padding: 14px 16px; margin-top: 8px; }
+.istruzioni ol { margin: 6px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 16.5px; line-height: 1.4; }
+.istruzioni p { margin: 0; font-size: 16px; color: var(--tenue); }

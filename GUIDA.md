@@ -7,7 +7,7 @@ React 18 + Vite 4, una sola pagina, nessun server. **Nessun dato salvato** (nien
 1. **Allenamento veloce** (con play): stimolo visibile 1", intervallo 1,2" tra uno stimolo e l'altro, serie 30", 3 serie, pausa 30".
 2. **Esercizi di tennis** (Imposta ›): risposta al servizio, leggi il servizio (esterno/corpo/T), dritto o rovescio, copertura del campo 1-6, spostamento laterale da fondo, attacca o resta, smorzata o pallonetto, spalle al campo, tempo di reazione.
 3. **Metronomo · esercizi pronti** (con play): scaletta (corpo libero) e palline e racchetta.
-4. **Metronomo manuale**: BPM 30-240, «Tocca il ritmo», battito forte 1 su 2/3/4, serie a tempo o libera, recupero, aumento di BPM a ogni serie, BPM ±5 anche durante l'esercizio.
+4. **Metronomo manuale**: BPM 30-240, «Tocca il ritmo», gruppo di 1-8 battiti con suono diverso per ogni gesto (alto, medio, basso, doppio, muto) e parola a voce facoltativa, serie a tempo o libera, recupero, aumento di BPM a ogni serie, BPM ±5 anche durante l'esercizio.
 5. **Funzioni cognitive**: 5 giochi (SART, Flanker, Stroop, cambio di compito, N-back) con testi «In campo» del tennis.
 6. **Crea il tuo esercizio**: tutte le modalità; le zone sono sul mezzo campo da tennis (1-2-3 vicino alla rete, 4-5-6 a fondo).
 
@@ -22,3 +22,6 @@ React 18 + Vite 4, una sola pagina, nessun server. **Nessun dato salvato** (nien
 
 ## Pubblicazione
 Andrea crea il repository vuoto su GitHub, Claude carica il codice; poi una sola volta su Vercel: `vercel.com/new/import?s=https://github.com/mrandrea2/NOME-REPO` → Deploy.
+
+## Installare l'app
+Tasto «Installa l'app» in home: su Android/Chrome apre l'installazione, su iPhone mostra i passaggi (Safari → Condividi → Aggiungi alla schermata Home).
