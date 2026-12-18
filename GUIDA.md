@@ -1,0 +1,24 @@
+# Visual Training Tennis · Circolo Tennis Scaligero
+
+Web app per smartphone di visual training per il tennis, rifatta dalla versione pallavolo (mrandrea2/arena-visual-training).
+React 18 + Vite 4, una sola pagina, nessun server. **Nessun dato salvato** (niente localStorage né cookie). Firma solo «Creato da Andrea Bertelli».
+
+## Home
+1. **Pronti all'uso** (con play): stimolo visibile 1", intervallo 1,2" tra uno stimolo e l'altro, serie 25", 3 serie, pausa 30".
+2. **Esercizi di tennis** (Imposta ›): risposta al servizio, leggi il servizio (esterno/corpo/T), dritto o rovescio, copertura del campo 1-6, spostamento laterale da fondo, attacca o resta, smorzata o pallonetto, spalle al campo, tempo di reazione.
+3. **Metronomo · esercizi pronti** (con play): scaletta (corpo libero) e palline e racchetta.
+4. **Metronomo manuale**: BPM 30-240, «Tocca il ritmo», battito forte 1 su 2/3/4, serie a tempo o libera, recupero, aumento di BPM a ogni serie, BPM ±5 anche durante l'esercizio.
+5. **Funzioni cognitive**: 5 giochi (SART, Flanker, Stroop, cambio di compito, N-back) con testi «In campo» del tennis.
+6. **Crea il tuo esercizio**: tutte le modalità; le zone sono sul mezzo campo da tennis (1-2-3 vicino alla rete, 4-5-6 a fondo).
+
+## File principali
+| File | Contenuto |
+| --- | --- |
+| `src/data.js` | zone del campo, VELOCI (pronti), TENNIS, METRONOMO e MET_DEFAULT |
+| `src/metronomo.js` | motore del metronomo (colpi programmati sul clock audio) |
+| `src/components/Metronomo.jsx` | impostazioni, schermo e fine del metronomo |
+| `src/components/Stimolo.jsx` | disegno del campo da tennis |
+| `src/styles.css` | verde #06281A e giallo pallina #EEE300 (logo CTS) |
+
+## Pubblicazione
+Andrea crea il repository vuoto su GitHub, Claude carica il codice; poi una sola volta su Vercel: `vercel.com/new/import?s=https://github.com/mrandrea2/NOME-REPO` → Deploy.
