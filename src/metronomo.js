@@ -48,7 +48,7 @@ export function creaMetronomo(imp, aggiorna) {
         if (!pausa) {
           orologio += ora - ultimo
           const pos = n % gruppo
-          const b = imp.pattern[pos] || { s: 'medio' }
+          const b = imp.pattern[pos] || { s: 'alto' }
           // programma il suono del prossimo battito con un po' di anticipo (la voce parte un po' prima)
           if (programmato < n && prossimo < D && prossimo - orologio < 120) {
             audio.colpoMetronomo((prossimo - orologio) / 1000, b.s, suono)
@@ -58,7 +58,7 @@ export function creaMetronomo(imp, aggiorna) {
           if (orologio >= prossimo && prossimo < D) {
             n++
             mostra({ fase: 'lavoro', battito: gruppo > 1 ? pos + 1 : n, n, livello: b.s, parola: b.p || '', colpo: n })
-            if (imp.vibrazione && navigator.vibrate && b.s !== 'muto') navigator.vibrate(b.s === 'alto' || b.s === 'doppio' ? 60 : 30)
+            if (imp.vibrazione && navigator.vibrate && b.s !== 'muto') navigator.vibrate(b.s === 'diverso' ? 70 : 30)
             prossimo += 60000 / bpm
           }
           const sec = libero ? Math.floor(orologio / 1000) : Math.max(0, Math.ceil((D - orologio) / 1000))

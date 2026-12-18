@@ -24,7 +24,7 @@ const NOME_LIV = Object.fromEntries(LIVELLI_METRO.map((l) => [l.id, l.nome]))
 
 // Cambia quanti battiti ci sono nel gruppo, tenendo quelli già scelti
 function ridimensiona(pattern, n) {
-  if (n === 1) return [{ s: 'medio', p: '' }]
+  if (n === 1) return [{ s: 'alto', p: '' }]
   const base = patternBase(n)
   return base.map((b, i) => (pattern[i] && !(pattern.length === 1 && i === 0) ? pattern[i] : b))
 }
@@ -121,7 +121,7 @@ export function MetronomoImpostazioni({ m, set, voce, onIndietro, onAvvia }) {
         <TapTempo onBpm={(b) => set({ bpm: b })} />
       </Sezione>
 
-      <Sezione titolo="Suoni e gesti" nota="Un suono diverso per ogni gesto: ALTO acuto, MEDIO, BASSO grave, DOPPIO due colpi ravvicinati, MUTO nessun suono.">
+      <Sezione titolo="Suoni e gesti" nota="ALTO = il suono scelto in «Suono e schermo» (click, beep o legno), DIVERSO = battito di mani, MUTO = nessun suono ma il numero si vede.">
         <Battiti m={m} set={set} />
       </Sezione>
 

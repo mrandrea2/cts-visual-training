@@ -135,37 +135,72 @@ export function suonaStimolo(st, suono) {
 
 // ---------- Metronomo ----------
 // Colpo programmato con il clock audio (preciso anche se lo schermo rallenta). "tra" = secondi da adesso.
-// livello: alto (acuto e forte), medio, basso (grave), doppio (due colpi ravvicinati), muto.
+// livello: alto (il suono scelto: click, beep o legno), diverso (battito di mani, di natura diversa), muto.
 const SUONI_METRO = {
-  click: { f: 1900, d: 0.035, tipo: 'square', g: 0.45 },
-  beep: { f: 880, d: 0.08, tipo: 'sine', g: 0.9 },
-  legno: { f: 1050, d: 0.055, tipo: 'triangle', g: 1 },
+  click: { f: 2700, d: 0.05, tipo: 'square', g: 0.55 },
+  beep: { f: 1280, d: 0.1, tipo: 'sine', g: 1 },
+  legno: { f: 1600, d: 0.07, tipo: 'triangle', g: 1 },
 }
-const LIVELLI = { alto: { k: 1.45, g: 1.3, d: 1.4 }, medio: { k: 1, g: 1, d: 1 }, basso: { k: 0.55, g: 1.15, d: 1.5 } }
-function colpo(t, s, l) {
+function tonoMetro(t, s) {
   const o = ctx.createOscillator()
   const g = ctx.createGain()
-  const d = s.d * l.d
   o.type = s.tipo
-  o.frequency.setValueAtTime(s.f * l.k, t)
+  o.frequency.setValueAtTime(s.f, t)
   g.gain.setValueAtTime(0.0001, t)
-  g.gain.exponentialRampToValueAtTime(Math.min(1, s.g * l.g), t + 0.004)
-  g.gain.exponentialRampToValueAtTime(0.0001, t + d)
+  g.gain.exponentialRampToValueAtTime(s.g, t + 0.004)
+  g.gain.exponentialRampToValueAtTime(0.0001, t + s.d)
   o.connect(g)
   g.connect(master)
   o.start(t)
-  o.stop(t + d + 0.02)
+  o.stop(t + s.d + 0.02)
 }
-export function colpoMetronomo(tra, livello = 'medio', tipo = 'click') {
-  if (!ctx || !master || tipo === 'off' || livello === 'muto') return
-  const s = SUONI_METRO[tipo] || SUONI_METRO.click
-  const t = ctx.currentTime + Math.max(0, tra)
-  if (livello === 'doppio') {
-    colpo(t, s, LIVELLI.alto)
-    colpo(t + 0.075, s, LIVELLI.alto)
-    return
+let rumore = null
+function battitoMani(t) {
+  if (!rumore) {
+    const n = Math.floor(ctx.sampleRate * 0.25)
+    rumore = ctx.createBuffer(1, n, ctx.sampleRate)
+    const d = rumore.getChannelData(0)
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1
   }
-  colpo(t, s, LIVELLI[livello] || LIVELLI.medio)
+  const src = ctx.createBufferSource()
+  src.buffer = rumore
+  const bp = ctx.createBiquadFilter()
+  bp.type = 'bandpass'
+  bp.frequency.value = 1300
+  bp.Q.value = 0.9
+  const g = ctx.createGain()
+  // tre schiocchi ravvicinati e una coda: il classico "clap"
+  g.gain.setValueAtTime(0.0001, t)
+  ;[0, 0.011, 0.022].forEach((o) => {
+    g.gain.setValueAtTime(1, t + o)
+    g.gain.exponentialRampToValueAtTime(0.15, t + o + 0.009)
+  })
+  g.gain.setValueAtTime(1, t + 0.033)
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2)
+  src.connect(bp)
+  bp.connect(g)
+  g.connect(master)
+  src.start(t)
+  src.stop(t + 0.22)
+  // un colpo grave sotto, per sentirlo anche all'aperto
+  const o = ctx.createOscillator()
+  const g2 = ctx.createGain()
+  o.type = 'sine'
+  o.frequency.setValueAtTime(180, t)
+  o.frequency.exponentialRampToValueAtTime(70, t + 0.12)
+  g2.gain.setValueAtTime(0.0001, t)
+  g2.gain.exponentialRampToValueAtTime(0.9, t + 0.005)
+  g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.14)
+  o.connect(g2)
+  g2.connect(master)
+  o.start(t)
+  o.stop(t + 0.16)
+}
+export function colpoMetronomo(tra, livello = 'alto', tipo = 'click') {
+  if (!ctx || !master || tipo === 'off' || livello === 'muto') return
+  const t = ctx.currentTime + Math.max(0, tra)
+  if (livello === 'diverso') return battitoMani(t)
+  tonoMetro(t, SUONI_METRO[tipo] || SUONI_METRO.click)
 }
 
 // Parola breve detta a ritmo (non interrompe la parola precedente se è ancora in corso)

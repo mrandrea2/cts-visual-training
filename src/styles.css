@@ -465,25 +465,21 @@ button { user-select: none; -webkit-user-select: none; }
 @media (prefers-reduced-motion: reduce) { .lampo { animation-duration: 120ms !important; } }
 @media (max-width: 360px) { .bpm-grande span { font-size: 68px; } .bpm-grande button { width: 64px; height: 64px; flex-basis: 64px; } }
 
-/* suoni del metronomo: alto giallo, medio bianco, basso azzurro, doppio arancio, muto grigio */
-:root { --m-alto: #EEE300; --m-medio: #FFFFFF; --m-basso: #29B6F6; --m-doppio: #FF8A00; --m-muto: #6E8A7B; }
-.lampo.alto { background: rgba(238,227,0,.55); }
-.lampo.basso { background: rgba(41,182,246,.38); }
-.lampo.doppio { background: rgba(255,138,0,.5); }
-.lampo.muto { background: transparent; }
+/* suoni del metronomo: alto giallo, diverso arancio, muto grigio */
+:root { --m-alto: #EEE300; --m-diverso: #FF8A00; --m-muto: #6E8A7B; }
+.lampo.alto { background: rgba(238,227,0,.5); }
+.lampo.diverso { background: rgba(255,138,0,.6); }
+.lampo.muto { background: rgba(255,255,255,.07); }
 .metro-num.alto { color: var(--m-alto); }
-.metro-num.basso { color: var(--m-basso); }
-.metro-num.doppio { color: var(--m-doppio); }
-.metro-num.muto { color: var(--m-muto); }
+.metro-num.diverso { color: var(--m-diverso); }
+.metro-num.muto { color: #fff; }
 .metro-punti span { opacity: .3; }
 .metro-punti span.on { opacity: 1; transform: scale(1.25); }
 .metro-punti span.alto, .pallino-metro.alto { background: var(--m-alto); }
-.metro-punti span.medio, .pallino-metro.medio { background: var(--m-medio); }
-.metro-punti span.basso, .pallino-metro.basso { background: var(--m-basso); }
-.metro-punti span.doppio, .pallino-metro.doppio { background: var(--m-doppio); }
+.metro-punti span.diverso, .pallino-metro.diverso { background: var(--m-diverso); }
 .metro-punti span.muto, .pallino-metro.muto { background: var(--m-muto); }
 .metro-parola { font-family: var(--titolo); font-size: 13vmin; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; line-height: 1; color: #fff; }
-.metro-parola.alto { color: var(--m-alto); } .metro-parola.basso { color: var(--m-basso); } .metro-parola.doppio { color: var(--m-doppio); }
+.metro-parola.alto { color: var(--m-alto); } .metro-parola.diverso { color: var(--m-diverso); }
 
 .battiti { display: flex; flex-direction: column; gap: 12px; }
 .battito-riga { background: var(--notte); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
