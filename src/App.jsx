@@ -46,7 +46,7 @@ function IconaModo({ id }) {
 }
 
 function Firma() {
-  return <footer className="firma">Creato da Andrea Bertelli</footer>
+  return <footer className="firma">Preparatori CT Scaligero</footer>
 }
 
 const virgola = (v) => String(v).replace('.', ',')

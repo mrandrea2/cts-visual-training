@@ -168,7 +168,7 @@ export function MetronomoImpostazioni({ m, set, voce, onIndietro, onAvvia }) {
         <Riga etichetta="Schermo intero"><Interruttore valore={m.schermoIntero} onChange={(v) => set({ schermoIntero: v })} etichetta="Schermo intero" /></Riga>
       </Sezione>
 
-      <footer className="firma">Creato da Andrea Bertelli</footer>
+      <footer className="firma">Preparatori CT Scaligero</footer>
       <div className="spazio-avvia" />
       <div className="avvia-fisso">
         <div className="stima">{libero ? `${m.bpm} BPM · fino a Stop` : `${m.serie} × ${m.durataSerie}" · totale ${durataTesto(tot)}`}</div>

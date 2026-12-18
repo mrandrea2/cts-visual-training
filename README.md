@@ -1,3 +1,3 @@
 # Visual Training Tennis
 
-Circolo Tennis Scaligero. Creato da Andrea Bertelli. Vedi GUIDA.md.
+Circolo Tennis Scaligero. Preparatori CT Scaligero. Vedi GUIDA.md.

@@ -1,7 +1,7 @@
 # Visual Training Tennis · Circolo Tennis Scaligero
 
 Web app per smartphone di visual training per il tennis, rifatta dalla versione pallavolo (mrandrea2/arena-visual-training).
-React 18 + Vite 4, una sola pagina, nessun server. **Nessun dato salvato** (niente localStorage né cookie). Firma solo «Creato da Andrea Bertelli».
+React 18 + Vite 4, una sola pagina, nessun server. **Nessun dato salvato** (niente localStorage né cookie). Firma solo «Preparatori CT Scaligero».
 
 ## Home
 1. **Allenamento veloce** (con play): stimolo visibile 1", intervallo 1,2" tra uno stimolo e l'altro, serie 30", 3 serie, pausa 30".

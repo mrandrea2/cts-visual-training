@@ -316,7 +316,7 @@ export default function Impostazioni({ imp, set, voce, onIndietro, onAvvia }) {
       <Suono imp={imp} set={set} />
       <Visualizzazione imp={imp} set={set} />
       <Risposta imp={imp} set={set} />
-      <footer className="firma">Creato da Andrea Bertelli</footer>
+      <footer className="firma">Preparatori CT Scaligero</footer>
       <div className="spazio-avvia" />
       <div className="avvia-fisso">
         <div className="stima">{imp.serie} × {imp.durataSerie}" · totale {min > 0 ? `${min}' ` : ''}{String(s).padStart(min > 0 ? 2 : 1, '0')}"</div>
