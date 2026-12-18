@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { COLORI_STROOP, valuta, riepilogo, andamento } from '../giochi.js'
-import { GraficoTempi } from './GraficoTempi.jsx'
+import { COLORI_STROOP, valuta, riepilogo, andamento, analisiStroop } from '../giochi.js'
+import { GraficoTempi, AnalisiStroop } from './GraficoTempi.jsx'
 import { Freccia } from './Stimolo.jsx'
 import { sbloccaAudio, tono, bipConto } from '../audio.js'
 
@@ -122,6 +122,7 @@ function Fine({ gioco, ris, record, nuovoRecord, onRigioca, onIntro, onEsci }) {
           <div key={v.nome} className="tab-riga"><span>{v.nome}</span><span className="esito">{v.valore}</span></div>
         ))}
       </div>
+      {ris.stroop && <AnalisiStroop s={ris.stroop} />}
       <GraficoTempi a={ris.andamento} totale={ris.totale} />
       <p className="nota centro">Il risultato non viene salvato: chiudendo l'app si cancella.</p>
       <div className="azioni-fine">
@@ -187,7 +188,7 @@ export default function Gioco({ gioco, record, onRecord, onEsci }) {
       combo = v.esito === 'ok' || v.esito === 'inibito' ? combo + 1 : 0
       punti += v.punti
       // t = momento del tocco (o della fine della prova) in ms dall'inizio del gioco
-      prove.push({ tipo: prova.tipo, esito: v.esito, rt: risposta?.rt, t: Math.round(prova.t0 + (risposta?.rt ?? 0)) })
+      prove.push({ tipo: prova.tipo, esito: v.esito, rt: risposta?.rt, t: Math.round(prova.t0 + (risposta?.rt ?? 0)), val: risposta?.val, parola: prova.parola })
       setHud({ punti, combo, frazione: Math.min(1, (performance.now() - t0) / totale) })
       if (v.esito !== 'inibito' || gioco.id === 'sart') setFlash({ n: ++nFlash, punti: v.punti, buono: v.punti > 0 })
       if (v.punti < 0) tono(170, 0.16, 'square', 0.35)
@@ -222,7 +223,7 @@ export default function Gioco({ gioco, record, onRecord, onEsci }) {
     }
     if (stop.current || mio !== giro.current) return
     try { await wake.current?.release() } catch (e) { /* niente */ }
-    const r = { ...riepilogo(gioco, prove), punti, andamento: andamento(prove), totale }
+    const r = { ...riepilogo(gioco, prove), punti, andamento: andamento(prove), totale, stroop: gioco.id === 'stroop' ? analisiStroop(prove) : null }
     setNuovoRecord(record == null || punti > record)
     onRecord(gioco.id, punti)
     setRis(r)

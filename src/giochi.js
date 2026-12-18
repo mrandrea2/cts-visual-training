@@ -106,6 +106,7 @@ export const GIOCHI = [
       return {
         fasi: [{ vista: { tipo: 'parola', testo: parola.nome, colore: inchiostro.hex }, ms: 2000 }],
         atteso: inchiostro.id,
+        parola: parola.id,
         tipo: congruente ? 'congruente' : 'incongruente',
         pausa: caso(400, 700),
       }
@@ -286,4 +287,70 @@ export function andamento(prove) {
           : `Dopo un errore acceleri di ${-d} ms: attenzione, è lì che si rischia di sbagliare ancora.` }
   }
   return { punti, errori, linea, trend, dopo, errDiFila }
+}
+
+// ---------- Analisi dei casi Stroop ----------
+// Uguale = parola e colore coincidono (ROSSO scritto in rosso); Trucco = non coincidono (ROSSO scritto in blu).
+export function analisiStroop(prove) {
+  const cond = (tipo) => {
+    const tutte = prove.filter((p) => p.tipo === tipo)
+    const giuste = tutte.filter((p) => p.esito === 'ok' && p.rt != null)
+    return {
+      n: tutte.length,
+      rt: media(giuste.map((p) => p.rt)),
+      precisione: tutte.length ? Math.round((giuste.length / tutte.length) * 100) : null,
+      sbagliate: tutte.filter((p) => p.esito === 'sbagliato').length,
+      mancate: tutte.filter((p) => p.esito === 'mancata').length,
+    }
+  }
+  const uguale = cond('congruente')
+  const trucco = cond('incongruente')
+  const out = { uguale, trucco }
+
+  // costo del trucco (effetto Stroop)
+  if (uguale.rt != null && trucco.rt != null) {
+    const d = trucco.rt - uguale.rt
+    out.costo = { d, perc: Math.round((d / uguale.rt) * 100), testo:
+      d < 40 ? 'Piccolo: la parola scritta ti inganna poco.'
+        : d <= 120 ? 'Nella media: la parola scritta ti rallenta un po\u2019.'
+          : 'Grande: la parola scritta ti inganna ancora molto, da allenare.' }
+  }
+
+  // errori col trucco: quanti erano "ho letto la parola" invece del colore
+  const errTrucco = prove.filter((p) => p.tipo === 'incongruente' && p.esito === 'sbagliato')
+  const letture = errTrucco.filter((p) => p.val === p.parola).length
+  out.letture = { letture, totale: errTrucco.length }
+
+  // adattamento: il trucco costa meno se arriva subito dopo un altro trucco?
+  const dopo = (prevTipo) => media(prove
+    .map((p, i) => (i > 0 && p.tipo === 'incongruente' && p.esito === 'ok' && prove[i - 1].tipo === prevTipo && prove[i - 1].esito === 'ok' ? p.rt : null))
+    .filter((x) => x != null))
+  const dopoU = dopo('congruente')
+  const dopoT = dopo('incongruente')
+  if (dopoU != null && dopoT != null) {
+    const d = dopoU - dopoT
+    out.adatta = { dopoU, dopoT, d, testo:
+      d >= 25 ? `Ti adatti: un trucco subito dopo un altro ti costa ${d} ms in meno.`
+        : d <= -25 ? `Due trucchi di fila ti rallentano di più (+${-d} ms): il controllo si stanca.`
+          : 'Il trucco ti costa uguale, che arrivi dopo un altro trucco o no.' }
+  }
+
+  // il costo del trucco nella prima e nella seconda metà del gioco
+  const fine = Math.max(...prove.map((p) => p.t || 0), 1)
+  const costoMeta = (a, b) => {
+    const pr = prove.filter((p) => p.t >= a && p.t < b && p.esito === 'ok' && p.rt != null)
+    const u = pr.filter((p) => p.tipo === 'congruente').map((p) => p.rt)
+    const t = pr.filter((p) => p.tipo === 'incongruente').map((p) => p.rt)
+    return u.length >= 2 && t.length >= 2 ? media(t) - media(u) : null
+  }
+  const c1 = costoMeta(0, fine / 2)
+  const c2 = costoMeta(fine / 2, fine + 1)
+  if (c1 != null && c2 != null) {
+    const d = c2 - c1
+    out.meta = { c1, c2, testo:
+      Math.abs(d) < 25 ? 'Il costo del trucco resta uguale dall\u2019inizio alla fine.'
+        : d < 0 ? `Nella seconda metà il trucco ti costa ${-d} ms in meno: impari a ignorare la parola.`
+          : `Nella seconda metà il trucco ti costa ${d} ms in più: il controllo cala con la fatica.` }
+  }
+  return out
 }

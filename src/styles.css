@@ -520,3 +520,17 @@ button { user-select: none; -webkit-user-select: none; }
 .gt-riga { flex-direction: column; align-items: flex-start; gap: 2px; }
 .gt-riga .esito { text-align: left; font-weight: 600; }
 .gt-riga .esito { white-space: normal; overflow: visible; text-overflow: clip; }
+
+/* analisi Stroop */
+.analisi-stroop { text-align: left; margin-top: 18px; }
+.analisi-stroop h2 { font-family: var(--titolo); font-size: 24px; margin: 0 0 8px; }
+.as-barre { background: var(--carta); border-radius: var(--raggio); padding: 12px 14px; display: flex; flex-direction: column; gap: 14px; }
+.as-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 15.5px; font-weight: 600; }
+.as-es { font-family: var(--titolo); font-weight: 800; font-size: 18px; background: #fff; border-radius: 6px; padding: 0 6px; }
+.as-barra { height: 16px; background: rgba(255,255,255,.08); border-radius: 8px; margin: 6px 0 4px; overflow: hidden; }
+.as-barra i { display: block; height: 100%; border-radius: 8px; background: #CFE6D9; }
+.as-riga.trucco .as-barra i { background: var(--oro); }
+.as-valori { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 14px; color: var(--tenue); }
+.as-valori b { font-family: var(--titolo); font-size: 22px; color: #fff; }
+.as-costo { display: flex; align-items: center; gap: 14px; margin: 12px 0; padding: 12px 14px; border: 2px solid var(--oro); border-radius: var(--raggio); font-size: 15px; line-height: 1.35; }
+.as-num { font-family: var(--titolo); font-size: 40px; font-weight: 800; color: var(--oro); white-space: nowrap; }

@@ -57,3 +57,43 @@ export function GraficoTempi({ a, totale }) {
     </section>
   )
 }
+
+// Confronto dei due casi dello Stroop: colore e parola uguali contro diversi (trucco)
+export function AnalisiStroop({ s }) {
+  const righe = [
+    { id: 'uguale', nome: 'Parola e colore uguali', es: <span className="as-es" style={{ color: '#E53935' }}>ROSSO</span>, c: s.uguale },
+    { id: 'trucco', nome: 'Parola e colore diversi', es: <span className="as-es" style={{ color: '#2F6BFF' }}>ROSSO</span>, c: s.trucco },
+  ]
+  const max = Math.max(s.uguale.rt || 0, s.trucco.rt || 0, 1) * 1.08
+  return (
+    <section className="analisi-stroop">
+      <h2>I due casi a confronto</h2>
+      <div className="as-barre">
+        {righe.map((r) => (
+          <div key={r.id} className={`as-riga ${r.id}`}>
+            <div className="as-testa"><span>{r.nome}</span>{r.es}</div>
+            <div className="as-barra"><i style={{ width: `${r.c.rt ? (r.c.rt / max) * 100 : 0}%` }} /></div>
+            <div className="as-valori">
+              <b>{r.c.rt != null ? `${r.c.rt} ms` : '–'}</b>
+              <span>{r.c.precisione != null ? `${r.c.precisione}% giuste` : ''} · {r.c.n} prove{r.c.sbagliate ? ` · ${r.c.sbagliate} sbagliate` : ''}{r.c.mancate ? ` · ${r.c.mancate} saltate` : ''}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      {s.costo && (
+        <div className="as-costo">
+          <div className="as-num">{s.costo.d > 0 ? '+' : ''}{s.costo.d} ms</div>
+          <div><b>Costo del trucco</b> ({s.costo.perc > 0 ? '+' : ''}{s.costo.perc}%)<br />{s.costo.testo}</div>
+        </div>
+      )}
+      <div className="tabella">
+        <div className="tab-riga gt-riga"><span>Errori col trucco</span><span className="esito">
+          {s.letture.totale === 0 ? 'Nessun errore quando parola e colore erano diversi.'
+            : `${s.letture.letture} su ${s.letture.totale}: hai seguito quello che dice la parola invece del colore delle lettere.`}
+        </span></div>
+        {s.adatta && <div className="tab-riga gt-riga"><span>Trucco dopo trucco</span><span className="esito">{s.adatta.testo}</span></div>}
+        {s.meta && <div className="tab-riga gt-riga"><span>Prima e seconda metà</span><span className="esito">{s.meta.testo} (da {s.meta.c1} a {s.meta.c2} ms)</span></div>}
+      </div>
+    </section>
+  )
+}
