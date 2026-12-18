@@ -121,7 +121,7 @@ function Blocco({ n, titolo, sotto, children, id, classe = '' }) {
   )
 }
 
-const SALTI = [['b-pronti', 'Pronti'], ['b-tennis', 'Tennis'], ['b-metro', 'Metronomo'], ['b-cognitive', 'Cognitive'], ['b-crea', 'Crea']]
+const SALTI = [['b-pronti', 'Allenamento veloce'], ['b-tennis', 'Tennis'], ['b-metro', 'Metronomo'], ['b-cognitive', 'Cognitive'], ['b-crea', 'Crea']]
 
 function Home({ onVia, onApri, onModo, onGioco, record, onMetroVia, onMetroApri, onMetroManuale }) {
   const salta = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -143,7 +143,7 @@ function Home({ onVia, onApri, onModo, onGioco, record, onMetroVia, onMetroApri,
         ))}
       </nav>
 
-      <Blocco n="1" id="b-pronti" titolo="Pronti all'uso" sotto="Tocca il tasto giallo e parte: 3 secondi per prepararsi.">
+      <Blocco n="1" id="b-pronti" titolo="Allenamento veloce" sotto="Tocca il tasto giallo e parte: 3 secondi per prepararsi.">
         <div className="preset">
           {VELOCI.map((p) => <CardPronta key={p.id} voce={p} onVia={() => onVia(p)} onModifica={() => onApri(p)} />)}
         </div>

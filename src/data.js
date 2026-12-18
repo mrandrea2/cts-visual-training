@@ -131,7 +131,7 @@ export const DEFAULT = {
 
 const TEMPI_PRONTI = { durataSerie: 25, durata: 1, intMin: 1.2, intMax: 1.2, serie: 3, recupero: 30, countdown: 3, suono: 'off' }
 
-// Pronti all'uso: si tocca e parte (volendo si modificano)
+// Allenamento veloce: si tocca e parte (volendo si modificano)
 export const VELOCI = [
   {
     id: 'frecce',
