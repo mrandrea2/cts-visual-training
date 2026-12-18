@@ -27,15 +27,16 @@ export function FrecciaGrande({ ang, colore }) {
   let larg = 0.92 * Math.min(bw, bh)
   // lunghezza massima che sta nello schermo con questa larghezza
   const lung = (w) => Math.min(sn > 1e-6 ? (bw - w * cs) / sn : Infinity, cs > 1e-6 ? (bh - w * sn) / cs : Infinity)
-  let L = lung(larg)
-  if (L < 1.15 * larg) {
-    // diagonali: si riduce la larghezza per tenere la forma di freccia
-    const r = sn > 0.3 && cs > 0.3 ? 1.5 : 1.15
+  // freccia corta e spessa: al massimo 1,3 volte la sua larghezza
+  let L = Math.min(lung(larg), 1.3 * larg)
+  if (L < 1.1 * larg) {
+    // diagonali e frecce laterali: si riduce la larghezza per tenere la forma di freccia
+    const r = 1.1
     larg = Math.min(bw / (r * sn + cs), bh / (r * cs + sn))
     L = r * larg
   }
-  const testa = Math.min(0.52 * larg, 0.55 * L)
-  const g = larg * 0.17
+  const testa = 0.55 * larg
+  const g = larg * 0.26 // gambo spesso: metà della larghezza della punta
   const y0 = -L / 2, y1 = y0 + testa, y2 = L / 2
   const punti = [[0, y0], [larg / 2, y1], [g, y1], [g, y2], [-g, y2], [-g, y1], [-larg / 2, y1]].map((p) => p.join(',')).join(' ')
   return (
