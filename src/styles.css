@@ -535,3 +535,52 @@ button { user-select: none; -webkit-user-select: none; }
 .as-costo { display: flex; align-items: center; gap: 14px; margin: 12px 0; padding: 12px 14px; border: 2px solid var(--oro); border-radius: var(--raggio); font-size: 15px; line-height: 1.35; }
 .as-num { font-family: var(--titolo); font-size: 40px; font-weight: 800; color: var(--oro); white-space: nowrap; }
 .modo-card.largo { grid-column: 1 / -1; border: 2px solid var(--oro); }
+
+/* ---------- Banner luminoso del metronomo ---------- */
+.banner-metro {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; align-items: center; gap: 12px; width: 100%; margin: 16px 0 4px; padding: 16px 14px;
+  border: 0; border-radius: 20px; text-align: left; color: #06281A;
+  background: linear-gradient(110deg, #EEE300 0%, #FFF56A 25%, #EEE300 45%, #C9F000 70%, #EEE300 100%);
+  background-size: 250% 100%;
+  animation: bm-scorri 5s linear infinite, bm-glow 1.6s ease-in-out infinite;
+  box-shadow: 0 0 0 2px rgba(238,227,0,.6), 0 0 26px 4px rgba(238,227,0,.45);
+}
+.banner-metro:active { transform: scale(.98); }
+.bm-luce { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.85) 48%, transparent 66%); background-size: 260% 100%;
+  animation: bm-lampo 2.8s ease-in-out infinite; mix-blend-mode: soft-light; }
+.bm-pendolo { flex: 0 0 auto; }
+.bm-asta { transform-origin: 30px 56px; animation: bm-oscilla 1s ease-in-out infinite alternate; }
+.bm-testo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.bm-titolo { font-family: var(--titolo); font-size: 34px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; line-height: 1; }
+.bm-sotto { font-size: 15px; font-weight: 600; line-height: 1.25; color: rgba(6,40,26,.85); }
+.bm-battiti { position: absolute; left: 88px; bottom: 9px; display: flex; gap: 6px; }
+.bm-battiti i { width: 7px; height: 7px; border-radius: 50%; background: #06281A; opacity: .25; animation: bm-punto 2s steps(1) infinite; }
+.bm-battiti i:nth-child(2) { animation-delay: .5s; } .bm-battiti i:nth-child(3) { animation-delay: 1s; } .bm-battiti i:nth-child(4) { animation-delay: 1.5s; }
+.bm-freccia { font-family: var(--titolo); font-size: 44px; font-weight: 800; line-height: 1; animation: bm-spinta 1s ease-in-out infinite; }
+@keyframes bm-scorri { from { background-position: 0% 0; } to { background-position: 250% 0; } }
+@keyframes bm-glow { 0%, 100% { box-shadow: 0 0 0 2px rgba(238,227,0,.6), 0 0 18px 2px rgba(238,227,0,.35); } 50% { box-shadow: 0 0 0 3px rgba(255,250,120,.9), 0 0 38px 10px rgba(238,227,0,.6); } }
+@keyframes bm-lampo { 0% { background-position: 130% 0; } 60%, 100% { background-position: -130% 0; } }
+@keyframes bm-oscilla { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
+@keyframes bm-punto { 0% { opacity: 1; transform: scale(1.35); } 25%, 100% { opacity: .25; transform: none; } }
+@keyframes bm-spinta { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+
+.pagina-metro .metro-testata { position: relative; overflow: hidden; margin: 4px 0 8px; padding: 16px; border-radius: 18px;
+  background: linear-gradient(110deg, rgba(238,227,0,.22), rgba(238,227,0,.06)); border: 2px solid rgba(238,227,0,.6); }
+.metro-testata p { margin: 10px 0 0; font-size: 16.5px; }
+.mt-battiti { display: flex; gap: 10px; }
+.mt-battiti i { width: 18px; height: 18px; border-radius: 50%; background: var(--oro); opacity: .25; animation: bm-punto 2s steps(1) infinite; }
+.mt-battiti i:nth-child(2) { animation-delay: .5s; } .mt-battiti i:nth-child(3) { animation-delay: 1s; } .mt-battiti i:nth-child(4) { animation-delay: 1.5s; }
+
+/* sezione Crea il tuo mix */
+.mix-grande { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: var(--carta);
+  border: 2px solid var(--oro); border-radius: var(--raggio); padding: 18px 14px; }
+.mix-grande:active { transform: scale(.985); }
+.mix-grande svg { width: 46px; height: 46px; flex: 0 0 46px; }
+.mix-altri { margin: 18px 0 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-metro, .bm-luce, .bm-asta, .bm-battiti i, .bm-freccia, .mt-battiti i { animation: none !important; }
+}
+.bm-battiti { position: static; margin-top: 6px; }

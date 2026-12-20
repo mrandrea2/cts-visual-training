@@ -285,7 +285,7 @@ export function MetronomoFine({ ris, titolo, onRipeti, onModifica, onHome }) {
       )}
       <div className="azioni-fine">
         <button type="button" className="btn-secondario" onClick={onModifica}>Modifica ritmo e tempi</button>
-        <button type="button" className="btn-testo" onClick={onHome}>Torna alla home</button>
+        <button type="button" className="btn-testo" onClick={onHome}>Torna al metronomo</button>
       </div>
     </div>
   )

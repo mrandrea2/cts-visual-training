@@ -144,8 +144,8 @@ export const VELOCI = [
   },
   {
     id: 'frecce-colori',
-    nome: 'Frecce e colori',
-    desc: 'Frecce in 8 direzioni mescolate a colori a schermo pieno: il colore indica il cono a cui andare.',
+    nome: 'Frecce e colori · mani e piedi',
+    desc: '8 frecce e 4 colori (rosso, blu, giallo, verde) mescolati. FRECCIA = tocca con la MANO il cono nella direzione indicata. COLORE = tocca con il PIEDE il cono di quel colore.',
     imp: { ...TEMPI_PRONTI, modo: 'frecce', direzioni: ['su', 'giu', 'sx', 'dx', 'su-sx', 'su-dx', 'giu-sx', 'giu-dx'], frecciaColori: ['giallo'], misti: true, colori: ['rosso', 'blu', 'giallo', 'verde'], visual: 'pieno', mostraAzione: false },
   },
   {

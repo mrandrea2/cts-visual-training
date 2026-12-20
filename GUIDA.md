@@ -32,3 +32,6 @@ Stroop: confronto parola e colore uguali / diversi (tempo, precisione), costo de
 
 ## Mix di stimoli
 In «Crea il tuo esercizio», prima scheda: si scelgono i tipi da mescolare (frecce, colori, zone, numeri e simboli, Go/No-Go, Stroop, periferica, solo voce) e ognuno ha le sue impostazioni; a ogni comparsa se ne pesca uno a caso. Con risposta al tocco i risultati mostrano il tempo medio per tipo.
+
+## Home (dal 20/12)
+Banner luminoso «Metronomo» in alto (e in fondo) che apre la pagina del metronomo (manuale + esercizi pronti). Sezioni: 1 Allenamento veloce, 2 Crea il tuo mix (Mix + modalità singole), 3 Funzioni cognitive, 4 Esercizi specifici di tennis. Esercizio veloce 2: frecce = mano, colori = piede.

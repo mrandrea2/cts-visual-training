@@ -179,9 +179,30 @@ function Installa() {
   )
 }
 
-const SALTI = [['b-pronti', 'Allenamento veloce'], ['b-tennis', 'Tennis'], ['b-metro', 'Metronomo'], ['b-cognitive', 'Cognitive'], ['b-crea', 'Crea']]
+const SALTI = [['b-pronti', 'Veloce'], ['b-mix', 'Il tuo mix'], ['b-cognitive', 'Cognitive'], ['b-tennis', 'Tennis']]
 
-function Home({ onVia, onApri, onModo, onGioco, record, onMetroVia, onMetroApri, onMetroManuale }) {
+// Banner luminoso e animato che apre la sezione Metronomo
+function BannerMetronomo({ onClick }) {
+  return (
+    <button type="button" className="banner-metro" onClick={onClick} aria-label="Apri il metronomo">
+      <span className="bm-luce" aria-hidden="true" />
+      <span className="bm-pendolo" aria-hidden="true">
+        <svg viewBox="0 0 60 70" width="62" height="72">
+          <path d="M20 4h20l14 62H6z" fill="rgba(6,40,26,.35)" stroke="#06281A" strokeWidth="3" strokeLinejoin="round" />
+          <g className="bm-asta"><line x1="30" y1="56" x2="30" y2="12" stroke="#06281A" strokeWidth="4" strokeLinecap="round" /><circle cx="30" cy="22" r="6" fill="#06281A" /></g>
+        </svg>
+      </span>
+      <span className="bm-testo">
+        <span className="bm-titolo">Metronomo</span>
+        <span className="bm-sotto">Scaletta, palline e racchetta a tempo · imposta il tuo ritmo</span>
+        <span className="bm-battiti" aria-hidden="true"><i /><i /><i /><i /></span>
+      </span>
+      <span className="bm-freccia" aria-hidden="true">›</span>
+    </button>
+  )
+}
+
+function Home({ onVia, onApri, onModo, onGioco, record, onMetronomo }) {
   const salta = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   return (
     <div className="pagina home">
@@ -193,11 +214,12 @@ function Home({ onVia, onApri, onModo, onGioco, record, onMetroVia, onMetroApri,
           <p className="sottotitolo">Stimoli visivi e sonori e metronomo per reattività, ritmo e decisione</p>
         </div>
       </header>
+
+      <BannerMetronomo onClick={onMetronomo} />
+
       <nav className="salti" aria-label="Vai alla sezione">
         {SALTI.map(([id, nome]) => (
-          <button key={id} type="button" className={id === 'b-metro' ? 'metro' : ''} onClick={() => salta(id)}>
-            {id === 'b-metro' && <IconaMetronomo size={20} colore="#06281A" />}{nome}
-          </button>
+          <button key={id} type="button" onClick={() => salta(id)}>{nome}</button>
         ))}
       </nav>
       <Installa />
@@ -208,37 +230,28 @@ function Home({ onVia, onApri, onModo, onGioco, record, onMetroVia, onMetroApri,
         </div>
       </Blocco>
 
-      <Blocco n="2" id="b-tennis" titolo="Esercizi di tennis" sotto="Apri, controlla la proposta di impostazioni e avvia.">
-        <div className="preset">
-          {TENNIS.map((p) => <CardImposta key={p.id} voce={p} onClick={() => onApri(p)} />)}
+      <Blocco n="2" id="b-mix" titolo="Crea il tuo mix" sotto="Scegli tu gli stimoli da mescolare nello stesso esercizio: frecce, colori, zone, numeri, Go/No-Go, Stroop, periferica, voce.">
+        <button type="button" className="mix-grande" onClick={() => onModo('misto')}>
+          <IconaModo id="misto" />
+          <span className="preset-testo">
+            <span className="preset-nome">Mix di stimoli</span>
+            <span className="preset-desc">Tocca i tipi che vuoi, imposta ognuno e avvia: a ogni comparsa l'app ne pesca uno a caso.</span>
+          </span>
+          <span className="imposta">Crea ›</span>
+        </button>
+        <h3 className="mix-altri">Oppure un solo tipo di stimolo</h3>
+        <div className="modi">
+          {MODI.filter((m) => m.id !== 'misto').map((m) => (
+            <button key={m.id} type="button" className="modo-card" onClick={() => onModo(m.id)}>
+              <IconaModo id={m.id} />
+              <span className="modo-nome">{m.nome}</span>
+              <span className="modo-desc">{m.desc}</span>
+            </button>
+          ))}
         </div>
       </Blocco>
 
-      <Blocco n="3" id="b-metro" classe="metro" titolo="Metronomo · esercizi pronti" sotto="Il ritmo lo dà il telefono: un appoggio o un colpo a ogni battito. Tocca il tasto giallo e parte.">
-        {GRUPPI_METRO.map((g) => (
-          <div key={g.id} className="gruppo">
-            <h3>{g.nome}</h3>
-            <div className="preset">
-              {METRONOMO.filter((p) => p.gruppo === g.id).map((p) => (
-                <CardMetro key={p.id} voce={p} onVia={() => onMetroVia(p)} onModifica={() => onMetroApri(p)} />
-              ))}
-            </div>
-          </div>
-        ))}
-      </Blocco>
-
-      <Blocco n="4" classe="metro" titolo="Metronomo manuale" sotto="Lo imposta il preparatore: BPM, suono diverso per ogni gesto, serie, recupero e aumento a ogni serie.">
-        <button type="button" className="metro-manuale" onClick={onMetroManuale}>
-          <IconaMetronomo size={54} />
-          <span className="preset-testo">
-            <span className="preset-nome">Imposta il tuo metronomo</span>
-            <span className="preset-desc">Da 30 a 240 BPM, «Tocca il ritmo», serie a tempo o libera fino a Stop. I BPM si cambiano anche mentre suona.</span>
-          </span>
-          <span className="imposta">Imposta ›</span>
-        </button>
-      </Blocco>
-
-      <Blocco n="5" id="b-cognitive" titolo="Funzioni cognitive" sotto="Giochi da fare da fermi, col telefono in mano: 1-2 minuti, con punteggio.">
+      <Blocco n="3" id="b-cognitive" titolo="Funzioni cognitive" sotto="Giochi da fare da fermi, col telefono in mano: 1-2 minuti, con punteggio.">
         <div className="spiega">
           <p>Non allenano le gambe ma la testa: quello che fa decidere bene e in fretta in partita.</p>
           <ul className="spiega-lista">
@@ -264,24 +277,60 @@ function Home({ onVia, onApri, onModo, onGioco, record, onMetroVia, onMetroApri,
         </div>
       </Blocco>
 
-      <Blocco n="6" id="b-crea" titolo="Crea il tuo esercizio" sotto="Scegli il tipo di stimolo: parti da una proposta e la cambi come vuoi.">
-        {GRUPPI.map((g) => (
+      <Blocco n="4" id="b-tennis" titolo="Esercizi specifici di tennis" sotto="Apri, controlla la proposta di impostazioni e avvia.">
+        <div className="preset">
+          {TENNIS.map((p) => <CardImposta key={p.id} voce={p} onClick={() => onApri(p)} />)}
+        </div>
+      </Blocco>
+
+      <BannerMetronomo onClick={onMetronomo} />
+
+      <p className="nota centro">Non viene salvato nulla: impostazioni e risultati si cancellano chiudendo l'app.</p>
+      <Firma />
+    </div>
+  )
+}
+
+// Sezione a parte del metronomo: esercizi pronti e metronomo manuale
+function PaginaMetronomo({ onIndietro, onMetroVia, onMetroApri, onMetroManuale }) {
+  return (
+    <div className="pagina home pagina-metro">
+      <header className="barra">
+        <button type="button" className="indietro" onClick={onIndietro} aria-label="Indietro">‹</button>
+        <div>
+          <div className="barra-sopra">Visual Training Tennis</div>
+          <h1 className="barra-titolo">Metronomo</h1>
+        </div>
+      </header>
+      <div className="metro-testata" aria-hidden="true">
+        <span className="bm-luce" />
+        <div className="mt-battiti"><i /><i /><i /><i /></div>
+        <p>Il ritmo lo dà il telefono: un appoggio o un colpo a ogni battito.</p>
+      </div>
+
+      <Blocco n="1" classe="metro" titolo="Metronomo manuale" sotto="Lo imposta il preparatore: BPM, suono per ogni gesto, serie, recupero e aumento a ogni serie.">
+        <button type="button" className="metro-manuale" onClick={onMetroManuale}>
+          <IconaMetronomo size={54} />
+          <span className="preset-testo">
+            <span className="preset-nome">Imposta il tuo metronomo</span>
+            <span className="preset-desc">Da 30 a 240 BPM, «Tocca il ritmo», serie a tempo o libera fino a Stop. I BPM si cambiano anche mentre suona.</span>
+          </span>
+          <span className="imposta">Imposta ›</span>
+        </button>
+      </Blocco>
+
+      <Blocco n="2" classe="metro" titolo="Esercizi pronti" sotto="Tocca il tasto giallo e parte.">
+        {GRUPPI_METRO.map((g) => (
           <div key={g.id} className="gruppo">
             <h3>{g.nome}</h3>
-            <div className="modi">
-              {MODI.filter((m) => m.gruppo === g.id).map((m) => (
-                <button key={m.id} type="button" className={`modo-card ${m.id === "misto" ? "largo" : ""}`} onClick={() => onModo(m.id)}>
-                  <IconaModo id={m.id} />
-                  <span className="modo-nome">{m.nome}</span>
-                  <span className="modo-desc">{m.desc}</span>
-                </button>
+            <div className="preset">
+              {METRONOMO.filter((p) => p.gruppo === g.id).map((p) => (
+                <CardMetro key={p.id} voce={p} onVia={() => onMetroVia(p)} onModifica={() => onMetroApri(p)} />
               ))}
             </div>
           </div>
         ))}
       </Blocco>
-
-      <p className="nota centro">Non viene salvato nulla: impostazioni e risultati si cancellano chiudendo l'app.</p>
       <Firma />
     </div>
   )
@@ -324,11 +373,14 @@ export default function App() {
     const onPop = () => {
       if (schermata === 'run') { motore.current?.ferma(); return }
       if (schermata === 'mrun') { metro.current?.ferma(); return }
+      if (schermata === 'msetup' || schermata === 'mfine') { setSchermata('metro'); return }
       if (schermata !== 'home') setSchermata('home')
     }
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [schermata])
+
+  useEffect(() => { if (schermata === 'metro' || schermata === 'msetup' || schermata === 'setup') window.scrollTo(0, 0) }, [schermata])
 
   const daVoce = (p) => ({ ...DEFAULT, ...p.imp, azioni: { ...(p.imp.azioni || {}) } })
 
@@ -469,7 +521,10 @@ export default function App() {
     <>
       {schermata === 'home' && (
         <Home onVia={via} onApri={apri} onModo={apriModo} onGioco={apriGioco} record={record}
-          onMetroVia={viaMetro} onMetroApri={apriMetro} onMetroManuale={apriManuale} />
+          onMetronomo={() => { window.history.pushState({ s: 'metro' }, ''); setSchermata('metro') }} />
+      )}
+      {schermata === 'metro' && (
+        <PaginaMetronomo onIndietro={() => window.history.back()} onMetroVia={viaMetro} onMetroApri={apriMetro} onMetroManuale={apriManuale} />
       )}
       {schermata === 'msetup' && (
         <MetronomoImpostazioni m={met} set={setM} voce={voce} onIndietro={() => window.history.back()} onAvvia={() => avviaMetro()} />
@@ -487,7 +542,7 @@ export default function App() {
           <MetronomoFine ris={mris} titolo={voce.nome}
             onRipeti={() => avviaMetro()}
             onModifica={() => { setMris(null); window.history.pushState({ s: 'msetup' }, ''); setSchermata('msetup') }}
-            onHome={() => { setMris(null); setSchermata('home') }} />
+            onHome={() => { setMris(null); setSchermata('metro') }} />
           <Firma />
         </>
       )}
