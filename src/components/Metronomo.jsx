@@ -9,19 +9,6 @@ const durataTesto = (s) => {
 }
 const passo = (bpm) => `un battito ogni ${virgola((60 / bpm).toFixed(2))} s`
 
-export function IconaMetronomo({ size = 30, colore = '#EEE300' }) {
-  return (
-    <svg viewBox="0 0 30 30" width={size} height={size} aria-hidden="true">
-      <path d="M11 3h8l6 24H5z" fill="none" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
-      <line x1="7" y1="21" x2="23" y2="21" stroke="#fff" strokeWidth="1.5" />
-      <line x1="15" y1="21" x2="22" y2="7" stroke={colore} strokeWidth="2.5" strokeLinecap="round" />
-      <circle cx="19.6" cy="11.8" r="2.4" fill={colore} />
-    </svg>
-  )
-}
-
-const NOME_LIV = Object.fromEntries(LIVELLI_METRO.map((l) => [l.id, l.nome]))
-
 // Cambia quanti battiti ci sono nel gruppo, tenendo quelli già scelti
 function ridimensiona(pattern, n) {
   if (n === 1) return [{ s: 'alto', p: '' }]
@@ -52,13 +39,6 @@ function Battiti({ m, set }) {
       )}
     </>
   )
-}
-
-export function riassuntoMetronomo(m) {
-  const serie = m.durataSerie ? `${m.serie} × ${m.durataSerie}" · pausa ${m.recupero}"` : 'serie libera'
-  const piu = m.aumento && m.durataSerie && m.serie > 1 ? ` · +${m.aumento} BPM a serie` : ''
-  const suoni = m.gruppo > 1 ? ` · ${m.pattern.map((b) => NOME_LIV[b.s].toLowerCase()).join('-')}` : ''
-  return `${m.bpm} BPM${suoni} · ${serie}${piu}`
 }
 
 // Tocca il ritmo: calcola i BPM dagli ultimi tocchi
@@ -115,7 +95,7 @@ export function MetronomoImpostazioni({ m, set, voce, onIndietro, onAvvia }) {
         <TapTempo onBpm={(b) => set({ bpm: b })} />
       </Sezione>
 
-      <Sezione titolo="Suoni e gesti" nota="ALTO = il suono scelto in «Suono e schermo» (click, beep o legno), DIVERSO = battito di mani, MUTO = nessun suono ma il numero si vede.">
+      <Sezione titolo="Suoni e gesti" nota="ALTO = il suono scelto in «Suono e schermo» (click, beep, legno o racchetta), DIVERSO = battito di mani, MUTO = nessun suono ma il numero si vede.">
         <Battiti m={m} set={set} />
       </Sezione>
 
@@ -149,10 +129,10 @@ export function MetronomoImpostazioni({ m, set, voce, onIndietro, onAvvia }) {
       </Sezione>
 
       <Sezione titolo="Suono e schermo" apribile aperta={false}
-        riassunto={`${{ click: 'Click', beep: 'Beep', legno: 'Legno', off: 'Muto' }[m.suonoM]} · ${Math.round(m.volume * 100)}%`}>
+        riassunto={`${{ click: 'Click', beep: 'Beep', legno: 'Legno', racchetta: 'Racchetta', off: 'Muto' }[m.suonoM]} · ${Math.round(m.volume * 100)}%`}>
         <Riga etichetta="Suono">
           <Segmenti valore={m.suonoM} onChange={(v) => set({ suonoM: v })}
-            opzioni={[{ id: 'click', nome: 'Click' }, { id: 'beep', nome: 'Beep' }, { id: 'legno', nome: 'Legno' }, { id: 'off', nome: 'Muto' }]} />
+            opzioni={[{ id: 'click', nome: 'Click' }, { id: 'beep', nome: 'Beep' }, { id: 'legno', nome: 'Legno' }, { id: 'racchetta', nome: 'Racchetta' }, { id: 'off', nome: 'Muto' }]} />
         </Riga>
         <Riga etichetta="Volume"><Cursore valore={Math.round(m.volume * 100)} min={10} max={100} passo={10} onChange={(v) => set({ volume: v / 100 })} formato={(v) => `${v}%`} /></Riga>
         <Riga etichetta="Lampo a ogni battito" aiuto="Lo schermo si illumina sul battito"><Interruttore valore={m.lampo} onChange={(v) => set({ lampo: v })} etichetta="Lampo a ogni battito" /></Riga>

@@ -54,12 +54,6 @@ export const MODI = [
   { id: 'periferica', gruppo: 'percezione', nome: 'Visione periferica', desc: 'Stimoli ai bordi, sguardo al centro' },
   { id: 'audio', gruppo: 'percezione', nome: 'Solo audio', desc: 'Comandi sonori, senza guardare' },
 ]
-export const GRUPPI = [
-  { id: 'mix', nome: 'Tutto insieme' },
-  { id: 'reattivita', nome: 'Reattività' },
-  { id: 'frontali', nome: 'Cognitivi in movimento' },
-  { id: 'percezione', nome: 'Percezione e ascolto' },
-]
 export const MOD = Object.fromEntries(MODI.map((m) => [m.id, m]))
 
 export const SUONI = [
@@ -72,6 +66,7 @@ export const SUONI = [
 
 export const DEFAULT = {
   modo: 'colori',
+  promemoria: '', // regola ricordata durante il conto alla rovescia
   // stimoli
   mix: ['frecce', 'colori', 'zone'], // tipi mescolati nel Mix di stimoli
   colori: ['rosso', 'blu', 'giallo', 'verde'],
@@ -138,21 +133,21 @@ const TEMPI_PRONTI = { durataSerie: 30, durata: 1, intMin: 1.2, intMax: 1.2, ser
 export const VELOCI = [
   {
     id: 'frecce',
-    nome: 'Frecce · tutte le direzioni',
+    nome: 'Frecce: tutte le direzioni',
     desc: '8 direzioni. Ogni freccia indica dove spostarsi.',
-    imp: { ...TEMPI_PRONTI, modo: 'frecce', direzioni: ['su', 'giu', 'sx', 'dx', 'su-sx', 'su-dx', 'giu-sx', 'giu-dx'], frecciaColori: ['giallo'] },
+    imp: { ...TEMPI_PRONTI, promemoria: 'Vai dove indica la freccia', modo: 'frecce', direzioni: ['su', 'giu', 'sx', 'dx', 'su-sx', 'su-dx', 'giu-sx', 'giu-dx'], frecciaColori: ['giallo'] },
   },
   {
     id: 'frecce-colori',
-    nome: 'Frecce e colori · mani e piedi',
+    nome: 'Frecce e colori: mani e piedi',
     desc: '8 frecce e 4 colori (rosso, blu, giallo, verde) mescolati. FRECCIA = tocca con la MANO il cono nella direzione indicata. COLORE = tocca con il PIEDE il cono di quel colore.',
-    imp: { ...TEMPI_PRONTI, modo: 'frecce', direzioni: ['su', 'giu', 'sx', 'dx', 'su-sx', 'su-dx', 'giu-sx', 'giu-dx'], frecciaColori: ['giallo'], misti: true, colori: ['rosso', 'blu', 'giallo', 'verde'], visual: 'pieno', mostraAzione: false },
+    imp: { ...TEMPI_PRONTI, promemoria: 'Freccia: tocca con la mano. Colore: tocca con il piede', modo: 'frecce', direzioni: ['su', 'giu', 'sx', 'dx', 'su-sx', 'su-dx', 'giu-sx', 'giu-dx'], frecciaColori: ['giallo'], misti: true, colori: ['rosso', 'blu', 'giallo', 'verde'], visual: 'pieno', mostraAzione: false },
   },
   {
     id: 'verde-rossa',
-    nome: 'Freccia verde / rossa',
+    nome: 'Freccia verde o rossa',
     desc: 'Freccia VERDE = vai dove indica. Freccia ROSSA = vai dalla parte opposta.',
-    imp: { ...TEMPI_PRONTI, modo: 'frecce', direzioni: ['su', 'giu', 'sx', 'dx', 'su-sx', 'su-dx', 'giu-sx', 'giu-dx'], inversoPerc: 50 },
+    imp: { ...TEMPI_PRONTI, modo: 'frecce', direzioni: ['su', 'giu', 'sx', 'dx', 'su-sx', 'su-dx', 'giu-sx', 'giu-dx'], inversoPerc: 50, promemoria: 'Verde: vai dove indica. Rossa: dalla parte opposta' },
   },
 ]
 
@@ -163,13 +158,13 @@ export const TENNIS = [
     id: 'risposta',
     nome: 'Risposta al servizio',
     desc: 'Frecce a sinistra, a destra e in avanti in diagonale: split step, spostamento e appoggio per la risposta.',
-    imp: { ...T, modo: 'frecce', direzioni: ['sx', 'dx', 'su-sx', 'su-dx'], frecciaColori: ['giallo'], suono: 'beep', intMax: 2 },
+    imp: { promemoria: 'Split step, poi vai dove indica la freccia', ...T, modo: 'frecce', direzioni: ['sx', 'dx', 'su-sx', 'su-dx'], frecciaColori: ['giallo'], suono: 'beep', intMax: 2 },
   },
   {
     id: 'servizio',
-    nome: 'Leggi il servizio · esterno, corpo, T',
+    nome: 'Leggi il servizio: esterno, corpo, T',
     desc: 'Tre colori = tre direzioni del servizio avversario. Split step e primo passo verso la palla.',
-    imp: {
+    imp: { promemoria: 'Split step, poi parti verso il servizio',
       ...T, modo: 'colori', colori: ['blu', 'giallo', 'rosso'], azioni: { blu: 'Esterno', giallo: 'Al corpo', rosso: 'Al T' },
       visual: 'pieno', mostraAzione: true, suono: 'off', durataSerie: 25, recupero: 45,
     },
@@ -178,28 +173,28 @@ export const TENNIS = [
     id: 'dritto-rovescio',
     nome: 'Dritto o rovescio',
     desc: 'GIALLO = dritto, BLU = rovescio: giro delle spalle e colpo simulato (shadow) dalla parte giusta.',
-    imp: {
+    imp: { promemoria: 'Giallo: dritto. Blu: rovescio',
       ...T, modo: 'colori', colori: ['giallo', 'blu'], azioni: { giallo: 'Dritto', blu: 'Rovescio' },
       visual: 'pieno', mostraAzione: true, suono: 'off', intMax: 2, serie: 4, recupero: 40,
     },
   },
   {
     id: 'copertura',
-    nome: 'Copertura del campo · zone 1-6',
+    nome: 'Copertura del campo: zone 1-6',
     desc: 'Si accende una zona del campo e la voce la chiama: raggiungila, simula il colpo e torna al centro.',
-    imp: { ...T, modo: 'zone', zone: [1, 2, 3, 4, 5, 6], zonaColore: 'giallo', suono: 'voce', serie: 3, recupero: 45 },
+    imp: { promemoria: 'Vai nella zona, simula il colpo, torna al centro', ...T, modo: 'zone', zone: [1, 2, 3, 4, 5, 6], zonaColore: 'giallo', suono: 'voce', serie: 3, recupero: 45 },
   },
   {
     id: 'fondo',
     nome: 'Spostamento laterale da fondo',
     desc: 'Frecce a sinistra, a destra e indietro in diagonale: passi laterali, incrociati e recupero a centro.',
-    imp: { ...T, modo: 'frecce', direzioni: ['sx', 'dx', 'giu-sx', 'giu-dx'], frecciaColori: ['giallo'], suono: 'beep', intMax: 2 },
+    imp: { promemoria: 'Passi laterali, poi recupera il centro', ...T, modo: 'frecce', direzioni: ['sx', 'dx', 'giu-sx', 'giu-dx'], frecciaColori: ['giallo'], suono: 'beep', intMax: 2 },
   },
   {
     id: 'attacca',
     nome: 'Attacca o resta',
     desc: 'VERDE = attacca e vai a rete, ROSSO = resta a fondo campo. Decidi in un attimo.',
-    imp: {
+    imp: { promemoria: 'Verde: attacca. Rosso: resta',
       ...T, modo: 'gonogo', goColori: ['verde'], nogoColori: ['rosso'], nogoPerc: 50, durataNogo: 0,
       azioni: { verde: 'Attacca', rosso: 'Resta' }, visual: 'pieno', mostraAzione: true, suono: 'off', serie: 3,
     },
@@ -208,22 +203,22 @@ export const TENNIS = [
     id: 'smorzata',
     nome: 'Smorzata o pallonetto',
     desc: 'VERDE = smorzata, corri avanti. VIOLA = pallonetto, arretra di lato. Primo passo esplosivo.',
-    imp: {
+    imp: { promemoria: 'Verde: smorzata, avanti. Viola: pallonetto, indietro',
       ...T, modo: 'colori', colori: ['verde', 'viola'], azioni: { verde: 'Smorzata', viola: 'Pallonetto' },
       visual: 'pieno', mostraAzione: true, suono: 'off', intMin: 1.5, intMax: 3, serie: 3, recupero: 45,
     },
   },
   {
     id: 'audio',
-    nome: 'Spalle al campo · solo voce',
+    nome: 'Spalle al campo: solo voce',
     desc: 'Comandi di direzione a voce, telefono alle spalle: si ascolta e si parte senza guardare.',
-    imp: { ...T, modo: 'audio', audioFonte: 'frecce', direzioni: ['sx', 'dx', 'su', 'giu'], suono: 'voce', serie: 3, recupero: 30 },
+    imp: { promemoria: 'Spalle al telefono: ascolta e parti', ...T, modo: 'audio', audioFonte: 'frecce', direzioni: ['sx', 'dx', 'su', 'giu'], suono: 'voce', serie: 3, recupero: 30 },
   },
   {
     id: 'reazione',
-    nome: 'Tempo di reazione · solo giallo',
+    nome: 'Tempo di reazione: solo giallo',
     desc: 'Tocca lo schermo SOLO quando diventa GIALLO. Gli altri colori passano veloci: non toccarli.',
-    imp: {
+    imp: { promemoria: 'Tocca solo quando diventa giallo',
       modo: 'gonogo', goColori: ['giallo'], nogoColori: ['rosso', 'blu', 'verde', 'viola'], nogoPerc: 50, durataNogo: 0.35,
       azioni: {}, mostraAzione: false, visual: 'pieno', suono: 'off', durataSerie: 30, durata: 0.8, intMin: 1, intMax: 2.5,
       serie: 2, recupero: 20, risposta: 'tocco',
@@ -298,37 +293,37 @@ const PR = { durataSerie: 30, serie: 4, recupero: 30, aumento: 5, ...UNO }
 export const METRONOMO = [
   {
     id: 'run', gruppo: 'scaletta',
-    nome: 'Scaletta · un appoggio per quadrato',
+    nome: 'Scaletta: un appoggio per quadrato',
     desc: 'Corsa in avanti, un piede in ogni quadrato: un appoggio a ogni battito.',
     imp: { ...SC, bpm: 160 },
   },
   {
     id: 'due-dentro', gruppo: 'scaletta',
-    nome: 'Scaletta · due appoggi dentro',
+    nome: 'Scaletta: due appoggi dentro',
     desc: 'Tutti e due i piedi in ogni quadrato: un appoggio a ogni battito.',
     imp: { ...SC, bpm: 180 },
   },
   {
     id: 'laterale', gruppo: 'scaletta',
-    nome: 'Scaletta laterale · dentro-dentro-fuori-fuori',
+    nome: 'Scaletta laterale: dentro-dentro-fuori-fuori',
     desc: 'Di fianco alla scaletta. Suono ALTO = i due appoggi dentro, suono DIVERSO (battito di mani) = i due appoggi fuori.',
     imp: { ...SC, bpm: 150, gruppo: 4, pattern: [B('alto'), B('alto'), B('diverso'), B('diverso')] },
   },
   {
     id: 'ickey', gruppo: 'scaletta',
-    nome: 'Scaletta · Ickey shuffle',
+    nome: 'Scaletta: Ickey shuffle',
     desc: 'Dentro-dentro-fuori, alternando il lato. Suono ALTO = i due appoggi dentro, suono DIVERSO = fuori.',
     imp: { ...SC, bpm: 150, gruppo: 3, pattern: [B('alto'), B('alto'), B('diverso')] },
   },
   {
     id: 'crossover', gruppo: 'scaletta',
-    nome: 'Scaletta · passo incrociato',
+    nome: 'Scaletta: passo incrociato',
     desc: 'Di lato. Suono ALTO = il piede esterno incrocia davanti ed entra, suono DIVERSO = l\u2019altro piede esce.',
     imp: { ...SC, bpm: 130, gruppo: 2, pattern: [B('alto'), B('diverso')] },
   },
   {
     id: 'saltelli', gruppo: 'scaletta',
-    nome: 'Scaletta · saltelli dentro e fuori',
+    nome: 'Scaletta: saltelli dentro e fuori',
     desc: 'Piedi pari. Suono ALTO = salto dentro il quadrato, suono DIVERSO = salto fuori a gambe divaricate.',
     imp: { ...SC, bpm: 120, gruppo: 2, pattern: [B('alto', 'Dentro'), B('diverso', 'Fuori')] },
   },
@@ -346,7 +341,7 @@ export const METRONOMO = [
   },
   {
     id: 'alternato', gruppo: 'racchetta',
-    nome: 'Palleggio alternato · dritto e rovescio del piatto',
+    nome: 'Palleggio alternato: dritto e rovescio del piatto',
     desc: 'Verso l\u2019alto, girando la racchetta a ogni colpo. Suono ALTO = faccia del dritto, suono DIVERSO = faccia del rovescio.',
     imp: { ...PR, bpm: 66, gruppo: 2, pattern: [B('alto', 'Dritto'), B('diverso', 'Rovescio')] },
   },

@@ -40,7 +40,7 @@ export default function Esecuzione({ stato, imp, onTocco, onPausa, onRiprendi, o
       {fase === 'conto' && (
         <div className="grande-centro">
           <div className="conto" key={stato.valore}>{stato.valore}</div>
-          <div className="sotto">{tocco ? 'Tocca lo schermo appena vedi lo stimolo' : 'Preparati'}</div>
+          <div className="sotto">{imp.promemoria || (tocco ? 'Tocca lo schermo appena vedi lo stimolo' : 'Preparati')}</div>
         </div>
       )}
 

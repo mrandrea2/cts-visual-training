@@ -61,7 +61,11 @@ export function sbloccaAudio() {
       ctx = new AC({ latencyHint: 'interactive' })
       master = ctx.createGain()
       master.gain.value = volume
-      master.connect(ctx.destination)
+      // compressore: suoni pieni sull'altoparlante del telefono, senza gracchiare quando si sommano
+      const comp = ctx.createDynamicsCompressor()
+      comp.threshold.value = -14; comp.knee.value = 10; comp.ratio.value = 6; comp.attack.value = 0.002; comp.release.value = 0.12
+      master.connect(comp)
+      comp.connect(ctx.destination)
       rumore = null
     }
     if (ctx.state !== 'running') ctx.resume()
@@ -184,7 +188,7 @@ export function suonaStimolo(st, suono) {
 
 // ---------- Metronomo ----------
 // Colpo programmato con il clock audio (preciso anche se lo schermo rallenta). "tra" = secondi da adesso.
-// livello: alto (il suono scelto: click, beep o legno), diverso (battito di mani, di natura diversa), muto.
+// livello: alto (il suono scelto: click, beep, legno o racchetta), diverso (battito di mani, di natura diversa), muto.
 const SUONI_METRO = {
   click: { f: 2700, d: 0.05, tipo: 'square', g: 0.55 },
   beep: { f: 1280, d: 0.1, tipo: 'sine', g: 1 },
@@ -203,7 +207,7 @@ function tonoMetro(t, s) {
   o.start(t)
   o.stop(t + s.d + 0.02)
 }
-function battitoMani(t) {
+function sorgenteRumore() {
   if (!rumore) {
     const n = Math.floor(ctx.sampleRate * 0.25)
     rumore = ctx.createBuffer(1, n, ctx.sampleRate)
@@ -212,18 +216,22 @@ function battitoMani(t) {
   }
   const src = ctx.createBufferSource()
   src.buffer = rumore
+  return src
+}
+function battitoMani(t) {
+  const src = sorgenteRumore()
   const bp = ctx.createBiquadFilter()
   bp.type = 'bandpass'
-  bp.frequency.value = 1300
-  bp.Q.value = 0.9
+  bp.frequency.value = 1600
+  bp.Q.value = 0.8
   const g = ctx.createGain()
   // tre schiocchi ravvicinati e una coda: il classico "clap"
   g.gain.setValueAtTime(0.0001, t)
   ;[0, 0.011, 0.022].forEach((o) => {
-    g.gain.setValueAtTime(1, t + o)
-    g.gain.exponentialRampToValueAtTime(0.15, t + o + 0.009)
+    g.gain.setValueAtTime(1.9, t + o)
+    g.gain.exponentialRampToValueAtTime(0.25, t + o + 0.009)
   })
-  g.gain.setValueAtTime(1, t + 0.033)
+  g.gain.setValueAtTime(1.9, t + 0.033)
   g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2)
   src.connect(bp)
   bp.connect(g)
@@ -237,7 +245,7 @@ function battitoMani(t) {
   o.frequency.setValueAtTime(180, t)
   o.frequency.exponentialRampToValueAtTime(70, t + 0.12)
   g2.gain.setValueAtTime(0.0001, t)
-  g2.gain.exponentialRampToValueAtTime(0.9, t + 0.005)
+  g2.gain.exponentialRampToValueAtTime(0.7, t + 0.005)
   g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.14)
   o.connect(g2)
   g2.connect(master)
@@ -249,6 +257,61 @@ export function colpoMetronomo(tra, livello = 'alto', tipo = 'click') {
   if (ctx.state !== 'running') riprendiAudio()
   const t = ctx.currentTime + Math.max(0, tra)
   if (livello === 'diverso') return battitoMani(t)
+  if (tipo === 'racchetta') return suonoColpo(tra, 1)
   tonoMetro(t, SUONI_METRO[tipo] || SUONI_METRO.click)
 }
 
+// ---------- Suoni del campo ----------
+// Impatto della palla sulle corde e rimbalzo, sintetizzati: niente file da scaricare. "tra" = secondi da adesso.
+function schiocco(t, f, q, d, g) {
+  const src = sorgenteRumore()
+  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q
+  const a = ctx.createGain()
+  a.gain.setValueAtTime(g, t); a.gain.exponentialRampToValueAtTime(0.0001, t + d)
+  src.connect(bp); bp.connect(a); a.connect(master)
+  src.start(t); src.stop(t + d + 0.02)
+}
+function tonfo(t, f0, f1, d, g, tipo = 'sine') {
+  const o = ctx.createOscillator(); const a = ctx.createGain()
+  o.type = tipo
+  o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d)
+  a.gain.setValueAtTime(0.0001, t); a.gain.exponentialRampToValueAtTime(g, t + 0.003); a.gain.exponentialRampToValueAtTime(0.0001, t + d)
+  o.connect(a); a.connect(master)
+  o.start(t); o.stop(t + d + 0.02)
+}
+const pronto = () => { if (!ctx || !master) return false; if (ctx.state !== 'running') riprendiAudio(); return true }
+
+// Il corpo del suono sta sopra i 500 Hz: sotto, l'altoparlante di un telefono quasi non si sente.
+// v = forza 0..1; lontano = colpo dell'avversario (più cupo e un po' più piano)
+export function suonoColpo(tra, v = 1, lontano = false) {
+  if (!pronto()) return
+  const t = ctx.currentTime + Math.max(0, tra)
+  const k = lontano ? 0.85 : 1
+  schiocco(t, lontano ? 1500 : 2000, 0.9, 0.04 + 0.02 * v, 2 * v * k)
+  tonfo(t, lontano ? 690 : 860, lontano ? 430 : 520, 0.085, 0.95 * v * k)
+  tonfo(t, 300, 140, 0.06, 0.45 * v * k)
+}
+export function suonoServizio(tra, lontano = false) {
+  if (!pronto()) return
+  const t = ctx.currentTime + Math.max(0, tra)
+  const k = lontano ? 0.9 : 1
+  schiocco(t, lontano ? 2000 : 2500, 0.7, 0.08, 2.6 * k)
+  tonfo(t, lontano ? 900 : 1080, lontano ? 520 : 600, 0.11, 0.9 * k)
+  tonfo(t, 340, 150, 0.08, 0.5 * k)
+}
+// terra: rimbalzo sordo e sabbioso; cemento: secco e più acuto; erba: attutito
+const RIMBALZI = { terra: [1250, 0.045, 1.5, 620, 330, 0.6], cemento: [2100, 0.03, 1.5, 980, 560, 0.7], erba: [950, 0.04, 1.1, 540, 300, 0.5] }
+export function suonoRimbalzo(tra, v = 1, superficie = 'terra') {
+  if (!pronto()) return
+  const t = ctx.currentTime + Math.max(0, tra)
+  const [f, d, g, a, b, h] = RIMBALZI[superficie] || RIMBALZI.terra
+  schiocco(t, f, 0.8, d, g * v)
+  tonfo(t, a, b, 0.05, h * v)
+  tonfo(t, 190, 95, 0.06, 0.4 * v)
+}
+// istante audio -> performance.now(): serve a sapere quando un suono esce davvero dal telefono
+export function istanteAudio(tra) {
+  if (!ctx) return performance.now() + tra * 1000
+  const lat = (ctx.outputLatency || ctx.baseLatency || 0) * 1000
+  return performance.now() + tra * 1000 + lat
+}

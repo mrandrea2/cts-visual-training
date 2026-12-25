@@ -116,7 +116,7 @@ function Fine({ gioco, ris, record, nuovoRecord, onRigioca, onIntro, onEsci }) {
       <div className="stelle" aria-label={`${ris.stelle} stelle su 3`}>
         {[1, 2, 3].map((n) => <span key={n} className={n <= ris.stelle ? 'on' : ''}>★</span>)}
       </div>
-      {nuovoRecord ? <p className="record centro">Nuovo record di oggi!</p> : record != null && <p className="record centro">Record di oggi: <b>{record}</b></p>}
+      {nuovoRecord ? <p className="record centro">Nuovo record di oggi!</p> : record != null && record !== ris.punti && <p className="record centro">Record di oggi: <b>{record}</b></p>}
       <div className="tabella">
         {ris.voci.map((v) => (
           <div key={v.nome} className="tab-riga"><span>{v.nome}</span><span className="esito">{v.valore}</span></div>
@@ -224,7 +224,7 @@ export default function Gioco({ gioco, record, onRecord, onEsci }) {
     if (stop.current || mio !== giro.current) return
     try { await wake.current?.release() } catch (e) { /* niente */ }
     const r = { ...riepilogo(gioco, prove), punti, andamento: andamento(prove), totale, stroop: gioco.id === 'stroop' ? analisiStroop(prove) : null }
-    setNuovoRecord(record == null || punti > record)
+    setNuovoRecord(record != null && punti > record)
     onRecord(gioco.id, punti)
     setRis(r)
     setFase('fine')

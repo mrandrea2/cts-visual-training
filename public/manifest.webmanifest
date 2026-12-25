@@ -1,12 +1,12 @@
 {
   "name": "Visual Training Tennis",
   "short_name": "Visual Tennis",
-  "description": "Stimoli visivi e sonori e metronomo per il tennis. Preparatori CT Scaligero.",
+  "description": "Visual training per il tennis: partita simulata, esercizi per situazione di gioco, giochi cognitivi e metronomo. Preparatori CT Scaligero.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#06281A",
-  "theme_color": "#06281A",
+  "theme_color": "#0D5533",
   "lang": "it",
   "icons": [
     {
@@ -29,5 +29,40 @@
     }
   ],
   "id": "/",
-  "scope": "/"
+  "scope": "/",
+  "shortcuts": [
+    {
+      "name": "Partita simulata",
+      "url": "/?campo=partita",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Metronomo",
+      "url": "/?metronomo=1",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Dentro o fuori",
+      "url": "/?gioco=dentro",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
 }
