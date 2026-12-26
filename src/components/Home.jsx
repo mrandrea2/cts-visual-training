@@ -6,7 +6,7 @@ import { GIOCHI } from '../giochi.js'
 import { GIOCHI_TENNIS, conUnita } from '../giochiTennis.js'
 import { PARTITA, SITUAZIONI, SIT, riassuntoProfilo } from '../situazioni.js'
 import { SceltaProfilo } from './Campo.jsx'
-import { Palla, Lavagna, VignettaGioco } from './Pezzi.jsx'
+import { Palla, Lavagna, VignettaGioco, Firma } from './Pezzi.jsx'
 import { disegnaGiocatore, posaGesto } from '../scena/giocatore.js'
 import Installa from './Installa.jsx'
 
@@ -339,7 +339,7 @@ export default function Home({ profilo, setProfilo, record, scelti, setScelti, s
         <Situazioni sit={sit} setSit={setSit} onVia={via} onApri={apri} />
         <div className="piede">
           <p className="nota" style={{ textAlign: 'center' }}>Non viene salvato nulla: impostazioni e risultati si cancellano chiudendo l'app.</p>
-          <footer className="firma">Preparatori CT Scaligero</footer>
+          <Firma />
         </div>
       </div>
 

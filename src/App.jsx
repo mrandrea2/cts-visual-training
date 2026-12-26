@@ -16,11 +16,9 @@ import GiocoTennis from './components/GiocoTennis.jsx'
 import SplitStep from './components/SplitStep.jsx'
 import { CampoImpostazioni, CampoEsecuzione, CampoFine } from './components/Campo.jsx'
 import { MetronomoImpostazioni, MetronomoEsecuzione, MetronomoFine } from './components/Metronomo.jsx'
-import { Palla } from './components/Pezzi.jsx'
+import { Palla, Firma } from './components/Pezzi.jsx'
 
 // Tutto resta solo in memoria: niente localStorage, niente server.
-
-const Firma = () => <footer className="firma">Preparatori CT Scaligero</footer>
 
 // Sezione a parte del metronomo: manuale ed esercizi pronti
 function PaginaMetronomo({ onIndietro, onVia, onApri, onManuale }) {

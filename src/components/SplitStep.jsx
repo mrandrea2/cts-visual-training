@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { analizzaSalto, giudizio, riassumiSplit, RIF } from '../splitstep.js'
 import { Sezione, Riga, Segmenti, Interruttore } from './Controlli.jsx'
 import * as audio from '../audio.js'
+import { Firma } from './Pezzi.jsx'
 
 function Grafico({ prove }) {
   const p = prove.map((x, i) => ({ i, at: x.salto?.atterra })).filter((x) => x.at != null)
@@ -164,7 +165,7 @@ export default function SplitStep({ onEsci, volume = 1 }) {
           <button type="button" className="btn-secondario" onClick={() => setFase('intro')}>Istruzioni e opzioni</button>
           <button type="button" className="btn-testo" onClick={onEsci}>Home</button>
         </div>
-        <footer className="firma">Preparatori CT Scaligero</footer>
+        <Firma />
       </div>
     )
   }
@@ -193,7 +194,7 @@ export default function SplitStep({ onEsci, volume = 1 }) {
         <Riga etichetta="Voce dopo ogni salto" aiuto="Dice «in tempo», «presto» o «tardi»"><Interruttore valore={voce} onChange={setVoce} etichetta="Voce dopo ogni salto" /></Riga>
         <p className="nota">Basato su: tempi dello split step nei giocatori di livello mondiale, Mecheri e colleghi, 2019. Misura indicativa per allenamento, non è un test.</p>
       </Sezione>
-      <footer className="firma">Preparatori CT Scaligero</footer>
+      <Firma />
       <div className="spazio-avvia" />
       <div className="avvia-fisso">
         <div className="stima">{n} split step<br />circa {Math.max(1, Math.round((tasca + n * 4.4) / 60))} min</div>

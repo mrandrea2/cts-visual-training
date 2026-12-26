@@ -5,6 +5,7 @@ import { creaScena } from '../scena/scena.js'
 import { LIVELLI, COLORE_COLPO } from '../scena/scambi.js'
 import { SUPERFICI, creaCamera, inquadra, disegnaCampo, disegnaRete, disegnaSegno } from '../scena/campo3d.js'
 import { stimaCampo, minuti } from '../situazioni.js'
+import { Firma } from './Pezzi.jsx'
 
 const sec = (v) => (v >= 60 ? `${Math.floor(v / 60)}' ${String(v % 60).padStart(2, '0')}"` : `${v} s`)
 
@@ -124,7 +125,7 @@ export function CampoImpostazioni({ voce, imp, set, profilo, setProfilo, onIndie
       {partita ? <OpzioniPartita imp={imp} set={set} /> : <OpzioniEsercizio imp={imp} set={set} />}
       <Aiuti imp={imp} set={set} />
       <Audio imp={imp} set={set} partita={partita} />
-      <footer className="firma">Preparatori CT Scaligero</footer>
+      <Firma />
       <div className="spazio-avvia" />
       <div className="avvia-fisso">
         <div className="stima">Circa {minuti(stima.secondi)}<br />e {stima.colpi} colpi</div>

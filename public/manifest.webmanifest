@@ -1,7 +1,7 @@
 {
   "name": "Visual Training Tennis",
   "short_name": "Visual Tennis",
-  "description": "Visual training per il tennis: partita simulata, esercizi per situazione di gioco, giochi cognitivi e metronomo. Preparatori CT Scaligero.",
+  "description": "Visual training per il tennis: partita simulata, esercizi per situazione di gioco, giochi cognitivi e metronomo. A cura dei preparatori del Circolo Tennis Scaligero.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "any",

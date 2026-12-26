@@ -1,7 +1,7 @@
 # Visual Training Tennis · Circolo Tennis Scaligero
 
 Web app per smartphone di visual training per il tennis. React 18 + Vite 4, una sola pagina, nessun server.
-**Nessun dato salvato** (niente localStorage né cookie): impostazioni, risultati e record restano in memoria finché l'app è aperta. Nessun link esterno. Firma «Preparatori CT Scaligero».
+**Nessun dato salvato** (niente localStorage né cookie): impostazioni, risultati e record restano in memoria finché l'app è aperta. Nessun link esterno. Firma «A cura dei preparatori del Circolo Tennis Scaligero», in `Pezzi.jsx`.
 
 La versione precedente (20 dicembre 2026) è nel ramo `versione-20-dicembre`.
 

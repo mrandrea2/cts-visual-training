@@ -3,6 +3,7 @@ import { COLORI_STROOP, valuta, riepilogo, andamento, analisiStroop } from '../g
 import { GraficoTempi, AnalisiStroop } from './GraficoTempi.jsx'
 import { Freccia } from './Stimolo.jsx'
 import { sbloccaAudio, tono, bipConto } from '../audio.js'
+import { Firma } from './Pezzi.jsx'
 
 const ANG = { sx: -90, dx: 90 }
 
@@ -97,7 +98,7 @@ function Intro({ gioco, durata, setDurata, livello, setLivello, record, onInizia
       </section>
 
       {record != null && <p className="record">Record di oggi: <b>{record}</b> punti</p>}
-      <footer className="firma">Preparatori CT Scaligero</footer>
+      <Firma />
       <div className="spazio-avvia" />
       <div className="avvia-fisso">
         <div className="stima">{durata} min</div>
@@ -130,7 +131,7 @@ function Fine({ gioco, ris, record, nuovoRecord, onRigioca, onIntro, onEsci }) {
         <button type="button" className="btn-secondario" onClick={onIntro}>Istruzioni e durata</button>
         <button type="button" className="btn-testo" onClick={onEsci}>Home</button>
       </div>
-      <footer className="firma">Preparatori CT Scaligero</footer>
+      <Firma />
     </div>
   )
 }

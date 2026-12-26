@@ -1,6 +1,8 @@
 // Pezzi grafici usati in più schermate: la pallina, la lavagna tattica, le piccole scene dei giochi.
 import { CT } from '../scena/campo3d.js'
 
+export const Firma = () => <footer className="firma">A cura dei preparatori del Circolo Tennis Scaligero</footer>
+
 // La pallina è il tasto «parti» in tutta l'app
 export function Palla({ piccola, className = '', segno = true }) {
   return (

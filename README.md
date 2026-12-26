@@ -1,3 +1,3 @@
 # Visual Training Tennis
 
-Circolo Tennis Scaligero. Preparatori CT Scaligero. Vedi GUIDA.md.
+A cura dei preparatori del Circolo Tennis Scaligero. Vedi GUIDA.md.

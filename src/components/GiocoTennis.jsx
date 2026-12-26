@@ -5,7 +5,7 @@ import { SUPERFICI, creaCamera, preparaTraiettoria, posPalla, disegnaCampo, dise
 import { posaGesto, disegnaGiocatore } from '../scena/giocatore.js'
 import { creaScambio, LIVELLI } from '../scena/scambi.js'
 import { creaScena } from '../scena/scena.js'
-import { VignettaGioco } from './Pezzi.jsx'
+import { VignettaGioco, Firma } from './Pezzi.jsx'
 import * as audio from '../audio.js'
 
 const virgola = (v, d = 0) => v.toFixed(d).replace('.', ',')
@@ -169,7 +169,7 @@ function Intro({ gioco, n, setN, livello, setLivello, record, onInizia, onEsci }
         </div>
       </section>
       {record != null && <p className="record">Record di oggi: <b>{conUnita(gioco, record)}</b></p>}
-      <footer className="firma">Preparatori CT Scaligero</footer>
+      <Firma />
       <div className="spazio-avvia" />
       <div className="avvia-fisso">
         <div className="stima">{n} {PROVE_NOME[gioco.id]}<br />circa {Math.max(1, Math.round((n * { dentro: 3.6, servizio: 4, impatto: 3.8, punteggio: 11 }[gioco.id]) / 60))} min</div>
@@ -238,7 +238,7 @@ function Fine({ gioco, ris, prove, record, nuovo, onRigioca, onIntro, onEsci }) 
         <button type="button" className="btn-secondario" onClick={onIntro}>Istruzioni e durata</button>
         <button type="button" className="btn-testo" onClick={onEsci}>Home</button>
       </div>
-      <footer className="firma">Preparatori CT Scaligero</footer>
+      <Firma />
     </div>
   )
 }

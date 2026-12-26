@@ -3,6 +3,7 @@ import { Sezione, Riga, Segmenti, Stepper, Interruttore, Cursore, Chips, ChipsCo
 import { Freccia, Forma } from './Stimolo.jsx'
 import { elementiFonte } from '../motore.js'
 import { voceDisponibile } from '../audio.js'
+import { Firma } from './Pezzi.jsx'
 
 const sec1 = (v) => `${v.toFixed(1).replace('.', ',')} s`
 
@@ -345,7 +346,7 @@ export default function Impostazioni({ imp, set, voce, onIndietro, onAvvia }) {
       <Suono imp={imp} set={set} />
       <Visualizzazione imp={imp} set={set} />
       <Risposta imp={imp} set={set} />
-      <footer className="firma">Preparatori CT Scaligero</footer>
+      <Firma />
       <div className="spazio-avvia" />
       <div className="avvia-fisso">
         <div className="stima">{imp.serie} × {imp.durataSerie}" · totale {min > 0 ? `${min}' ` : ''}{String(s).padStart(min > 0 ? 2 : 1, '0')}"</div>
