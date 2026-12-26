@@ -6,7 +6,7 @@ Web app per smartphone di visual training per il tennis. React 18 + Vite 4, una 
 La versione precedente (20 dicembre 2026) è nel ramo `versione-20-dicembre`.
 
 ## L'idea
-La home è un campo da tennis. In alto la metà dell'avversario (partita simulata), a bordo rete il tabellone luminoso del metronomo, in basso la tua metà con i tre esercizi veloci. Poi, fuori campo: mix, allenamento cognitivo, esercizi di tennis.
+La home è un campo da tennis. In alto la tua metà con i tre esercizi veloci, a bordo rete il tabellone luminoso del metronomo, in basso la metà dell'avversario (partita simulata). Poi, fuori campo: mix, allenamento cognitivo, esercizi di tennis.
 Regola grafica: solo righe dritte e palle rotonde. La pallina con il play fa partire subito, il testo sottolineato apre le impostazioni. Il colore dell'app è quello della superficie scelta (terra, cemento, erba).
 
 ## Contenuti

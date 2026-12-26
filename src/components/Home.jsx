@@ -1,5 +1,5 @@
-// La home è un campo da tennis: sopra la metà dell'avversario (partita simulata), a bordo rete il tabellone
-// luminoso del metronomo, sotto la tua metà con i tre esercizi veloci. Fuori campo tutto il resto.
+// La home è un campo da tennis: sopra la tua metà con i tre esercizi veloci, a bordo rete il tabellone
+// luminoso del metronomo, sotto la metà dell'avversario (partita simulata). Fuori campo tutto il resto.
 import { useEffect, useRef, useState } from 'react'
 import { VELOCI, TIPI_MIX } from '../data.js'
 import { GIOCHI } from '../giochi.js'
@@ -83,7 +83,7 @@ function useIntro(primo, volo) {
       introVista = true
       const R = p.getBoundingClientRect()
       const centro = (e) => { const r = e.getBoundingClientRect(); return [r.left - R.left + r.width / 2, r.top - R.top + r.height / 2, r.width / 66] }
-      const tasti = [...p.querySelectorAll('.riquadro .palla-tasto')]
+      const tasti = [...p.querySelectorAll('.riquadro .palla-tasto')].reverse()
       const a = p.querySelector('.avversario').getBoundingClientRect()
       const punti = [[a.left - R.left + AV.W / 2 - 8, a.top - R.top + AV.H - AV.piedi - 2.72 * AV.k, 0.26], ...tasti.map(centro)]
       const T = [620, 430, 470], arco = [18, 92, 84]
@@ -299,12 +299,20 @@ export default function Home({ profilo, setProfilo, record, scelti, setScelti, s
           </div>
         </header>
 
+        <div className="nastro"><h2>Allenamento veloce</h2><span>3 serie da 30"</span></div>
+        <div className="fondocampo">
+          <Riquadro largo voce={frecce} nome="Frecce" desc="Vai dove indica, in 8 direzioni" onVia={onVia} onModifica={onApri} />
+        </div>
+        <div className="quadrati">
+          <Riquadro voce={misto} nome="Frecce e colori" desc="Freccia con la mano, colore con il piede" onVia={onVia} onModifica={onApri} />
+          <Riquadro voce={verdeRossa} nome="Freccia verde o rossa" desc="Verde segui, rossa al contrario" onVia={onVia} onModifica={onApri} />
+        </div>
+        <div className="rete" aria-hidden="true"><div className="maglia-rete" /></div>
+        <Led onClick={onMetronomo} />
+
         <div className="meta-lontana">
           <svg className="righe-lontane" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <g fill="none" stroke="#fff" strokeWidth="3.4">
-              <path d="M3 100L17 46H83L97 100" vectorEffect="non-scaling-stroke" />
-              <path d="M14.75 100L25.25 46M85.25 100L74.75 46M22 63H78M50 63V100M50 46V49.5" vectorEffect="non-scaling-stroke" strokeWidth="2.4" />
-            </g>
+            <path d="M0 44H100M50 0V44M50 95V100" fill="none" stroke="#fff" strokeWidth="4" vectorEffect="non-scaling-stroke" />
           </svg>
           <button type="button" className="partita-via" onClick={() => onCampoVia(PARTITA)} aria-label="Avvia la partita simulata">
             <span className="partita-nome">Partita simulata</span>
@@ -315,19 +323,6 @@ export default function Home({ profilo, setProfilo, record, scelti, setScelti, s
           <Avversario gesto={gesto} />
         </div>
 
-        <Led onClick={onMetronomo} />
-
-        <div className="rete">
-          <div className="nastro"><h2>Allenamento veloce</h2><span>3 serie da 30"</span></div>
-          <div className="maglia-rete" aria-hidden="true" />
-        </div>
-        <div className="quadrati">
-          <Riquadro voce={frecce} nome="Frecce" desc="Vai dove indica, in 8 direzioni" onVia={onVia} onModifica={onApri} />
-          <Riquadro voce={misto} nome="Frecce e colori" desc="Freccia con la mano, colore con il piede" onVia={onVia} onModifica={onApri} />
-        </div>
-        <div className="fondocampo">
-          <Riquadro largo voce={verdeRossa} nome="Freccia verde o rossa" desc="Verde segui, rossa al contrario" onVia={onVia} onModifica={onApri} />
-        </div>
         <div className="corridoio" />
         <div className="palla-volo" ref={volo} aria-hidden="true"><Palla segno={false} /></div>
       </div>
