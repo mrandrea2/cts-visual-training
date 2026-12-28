@@ -8,7 +8,7 @@ export const GIOCHI_TENNIS = [
     campo: 'Giochi senza arbitro e la chiamata è tua: guarda la riga, non la palla che arriva, e decidi subito.',
     base: 'errori di chiamata nel tennis, Whitney e colleghi, 2008',
     nota: 'In quello studio l\u2019errore tipico degli arbitri era chiamare fuori una palla buona. Vedi se succede anche a te.',
-    regole: ['Tieni gli occhi sulla riga: la palla arriva veloce e rimbalza lì vicino.', 'Tocca DENTRO o FUORI. Se il segno tocca la riga, anche di poco, è dentro.', 'Poi si vede il segno sulla terra, con i centimetri. Se indovini, la prossima cade più vicina alla riga.'],
+    regole: ['Il campo e il fuori hanno due colori diversi, con il nome scritto a terra. Tieni gli occhi sulla riga: la palla rimbalza lì vicino.', 'Tocca DENTRO o FUORI. Se il segno tocca la riga, anche di poco, è dentro.', 'Poi si vede il segno sulla terra, con i centimetri. Se indovini, la prossima cade più vicina alla riga.'],
     prove: [12, 20, 30], n: 20, unita: 'cm', etichetta: 'dalla riga: più vicino inizi a sbagliare', meglio: 'basso', decimali: 1,
   },
   {

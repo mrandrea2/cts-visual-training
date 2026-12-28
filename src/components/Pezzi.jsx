@@ -54,7 +54,7 @@ export function VignettaGioco({ id }) {
   switch (id) {
     case 'dentro': return (
       <svg viewBox="0 0 170 96" aria-hidden="true">
-        <rect width="170" height="96" fill="var(--campo)" /><path d="M0 58L170 46V96H0z" fill="var(--ombra)" opacity=".45" />
+        <rect width="170" height="96" fill="var(--campo)" /><path d="M0 58L170 46V96H0z" fill="var(--riga-fuori)" />
         <path d="M0 52L170 40v12L0 64z" fill="#fff" />
         <ellipse cx="78" cy="69" rx="15" ry="7.5" transform="rotate(-18 78 69)" fill="var(--ombra)" stroke="rgba(255,255,255,.45)" strokeWidth="1.2" />
         <path d="M150 2C122 22 98 46 82 63" stroke="#EEE300" strokeWidth="2.5" strokeDasharray="2 6" strokeLinecap="round" fill="none" />

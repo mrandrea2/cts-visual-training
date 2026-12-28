@@ -5,6 +5,7 @@
   --campo: #B8502C;
   --fuori: #A14323;
   --ombra: #7E3218;
+  --riga-fuori: #1D6A49; /* fuori campo nel gioco Dentro o fuori */
   --chiaro: #FFE3D6; /* testo secondario sul campo */
   --telone: #0B4A2C;
   --notte: #06281A;
@@ -24,8 +25,8 @@
   background: var(--notte);
   -webkit-text-size-adjust: 100%;
 }
-[data-superficie="cemento"] { --campo: #2A5C9A; --fuori: #1F4A80; --ombra: #16365F; --chiaro: #DCE9FA; }
-[data-superficie="erba"] { --campo: #377A35; --fuori: #2B642A; --ombra: #1F4C1F; --chiaro: #E0F3DC; }
+[data-superficie="cemento"] { --campo: #2A5C9A; --fuori: #1F4A80; --ombra: #16365F; --riga-fuori: #23805A; --chiaro: #DCE9FA; }
+[data-superficie="erba"] { --campo: #377A35; --fuori: #2B642A; --ombra: #1F4C1F; --riga-fuori: #8A4F2B; --chiaro: #E0F3DC; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: var(--notte); }

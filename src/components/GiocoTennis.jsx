@@ -23,6 +23,19 @@ function geometriaRiga(p) {
   const e = Math.hypot(SEGNO.a * s, SEGNO.b * c)
   return { C: [m * (p.d / 100 + e), p.x * 0.6], dir: [s, -c] }
 }
+// Fuori dal campo il colore cambia del tutto (non una sfumatura): dentro e fuori si distinguono al volo
+const FUORI = { terra: '#1D6A49', cemento: '#23805A', erba: '#8A4F2B' }
+// le due parti hanno anche il nome scritto a terra, lontano da dove rimbalza la palla
+function scriviParti(x, W, H, riga, grande = false) {
+  const px = Math.round(Math.min(38, W * 0.095))
+  x.save(); x.font = `800 ${px}px "Barlow Condensed", sans-serif`; x.fillStyle = 'rgba(255,255,255,.88)'; x.textBaseline = 'alphabetic'
+  const metti = (t, dx, y) => { x.textAlign = dx ? 'right' : 'left'; x.fillText(t, dx ? W - 14 : 14, y) }
+  if (riga === 'fondo') { metti('Dentro', false, H * (grande ? 0.275 : 0.34)); metti('Fuori', false, H - 16) } else {
+    const d = riga === 'destra'
+    metti('Dentro', !d, H - 16); metti('Fuori', d, grande ? H - 16 : H * 0.36)
+  }
+  x.restore()
+}
 const LARGA = { fondo: 0.1, destra: 0.05, sinistra: 0.05 } // larghezza della riga
 function cameraRiga(p, W, H) {
   const m = p.riga === 'destra' ? -1 : p.riga === 'sinistra' ? 1 : 0
@@ -37,10 +50,10 @@ function sfondoRiga(p, W, H, superficie) {
   const cam = cameraRiga(p, W, H)
   x.fillStyle = S.campo; x.fillRect(0, 0, W, H)
   const L = LARGA[p.riga]
-  if (p.riga === 'fondo') { rettangolo(x, cam, -9, 9, -2, 0, S.fuori); rettangolo(x, cam, -9, 9, 0, L, '#FFFFFF') } else {
+  if (p.riga === 'fondo') { rettangolo(x, cam, -9, 9, -2, 0, FUORI[superficie]); rettangolo(x, cam, -9, 9, 0, L, '#FFFFFF') } else {
     const m = p.riga === 'destra' ? 1 : -1
     const q = (a, b) => [Math.min(m * a, m * b), Math.max(m * a, m * b)]
-    rettangolo(x, cam, ...q(0, 90), -1.9, 400, S.fuori); rettangolo(x, cam, ...q(-L, 0), -1.9, 400, '#FFFFFF')
+    rettangolo(x, cam, ...q(0, 90), -1.9, 400, FUORI[superficie]); rettangolo(x, cam, ...q(-L, 0), -1.9, 400, '#FFFFFF')
   }
   // grana del terreno, più fitta lontano
   for (let i = 0; i < 2600; i++) {
@@ -50,6 +63,7 @@ function sfondoRiga(p, W, H, superficie) {
     x.fillStyle = Math.random() < 0.5 ? 'rgba(255,225,205,.13)' : 'rgba(40,10,0,.13)'
     const r = Math.max(0.5, q.s * (0.002 + Math.random() * 0.005)); x.fillRect(q.x, q.y, r * 1.6, r)
   }
+  scriviParti(x, W, H, p.riga)
   return { c, cam }
 }
 function pallaRiga(p, g, t) {
@@ -71,10 +85,11 @@ function disegnaSegnoGrande(x, W, H, p, superficie, u) {
   x.save(); x.globalAlpha = Math.min(1, u * 1.6)
   x.fillStyle = S.campo; x.fillRect(0, 0, W, H)
   const L = LARGA[p.riga]
-  x.fillStyle = S.fuori
+  x.fillStyle = FUORI[superficie]
   if (orizz) x.fillRect(0, Y(0), W, H); else x.fillRect(m > 0 ? X(0) : 0, 0, m > 0 ? W : X(0), H)
   x.fillStyle = '#fff'
   if (orizz) x.fillRect(0, Y(L), W, L * M); else x.fillRect(m > 0 ? X(-L) : X(0), 0, L * M, H)
+  scriviParti(x, W, H, p.riga, true)
   // segno: ellisse nella direzione della palla
   const a = Math.atan2(-g.dir[1], g.dir[0])
   const cx = X(g.C[0]), cy = Y(g.C[1])
