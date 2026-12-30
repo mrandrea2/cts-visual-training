@@ -476,7 +476,10 @@ button:active .palla-tasto { transform: scale(.88) rotate(-14deg); }
 .lampo { position: absolute; inset: 0; background: rgba(255, 255, 255, .22); animation: lampo linear forwards; pointer-events: none; z-index: 0; }
 .lampo.alto { background: rgba(238, 227, 0, .5); } .lampo.diverso { background: rgba(255, 138, 0, .6); } .lampo.muto { background: rgba(255, 255, 255, .07); }
 @keyframes lampo { from { opacity: 1; } to { opacity: 0; } }
-.metro-centro { z-index: 1; padding-bottom: 130px; }
+.metro-centro { z-index: 1; padding-bottom: 190px; }
+.metro-doppio { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 112px); z-index: 3; transform: translateX(-50%); min-height: 48px; padding: 6px 20px 8px; border: 3px solid var(--riga); font-family: var(--titolo); font-weight: 700; font-size: 22px; line-height: 1; white-space: nowrap; }
+.metro-doppio.on { background: var(--palla); border-color: var(--palla); color: var(--notte); }
+.lampo.mezzo { background: rgba(255, 255, 255, .13); }
 .metro-num { font-family: var(--titolo); font-weight: 800; font-size: 54vmin; line-height: .9; font-variant-numeric: tabular-nums; }
 .metro-num.alto { color: var(--m-alto); } .metro-num.diverso { color: var(--m-diverso); }
 .metro-punti { display: flex; gap: 14px; }

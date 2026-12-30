@@ -262,7 +262,7 @@ export default function App() {
 
       {schermata === 'metro' && <PaginaMetronomo onIndietro={indietro} onVia={viaMetro} onApri={apriMetro} onManuale={apriManuale} />}
       {schermata === 'msetup' && <MetronomoImpostazioni m={met} set={(p) => setMet((x) => ({ ...x, ...p }))} voce={voce} onIndietro={indietro} onAvvia={() => avviaMetro()} />}
-      {schermata === 'mrun' && mstato && <MetronomoEsecuzione stato={mstato} m={met} titolo={voce.nome} {...comandi} onCambia={(d) => motore.current?.cambia(d)} />}
+      {schermata === 'mrun' && mstato && <MetronomoEsecuzione stato={mstato} m={met} titolo={voce.nome} {...comandi} onCambia={(d) => motore.current?.cambia(d)} onRaddoppia={() => motore.current?.raddoppia()} />}
       {schermata === 'mfine' && mris && (
         <>
           <MetronomoFine ris={mris} titolo={voce.nome} onRipeti={() => avviaMetro()} onModifica={() => vai('msetup')} onHome={indietro} />

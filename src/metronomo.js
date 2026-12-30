@@ -6,8 +6,9 @@ export function creaMetronomo(imp, aggiorna) {
   let stop = false
   let pausa = false
   let bpm = imp.bpm
+  let doppio = !!imp.doppio
   let orologio = 0
-  let vista = { fase: 'pronto', serie: 1, battito: 0, n: 0, bpm }
+  let vista = { fase: 'pronto', serie: 1, battito: 0, n: 0, bpm, doppio }
   const battiti = []
   const inizio = performance.now()
   const libero = !imp.durataSerie
@@ -39,6 +40,8 @@ export function creaMetronomo(imp, aggiorna) {
       let ultimo = performance.now()
       let prossimo = 0
       let programmato = -1
+      let k = 0 // colpi, compresi quelli a metà battito
+      let meta = false // il prossimo colpo cade a metà battito (doppio tempo)
       let n = 0
       let ultimoSec = null
       orologio = 0
@@ -47,18 +50,26 @@ export function creaMetronomo(imp, aggiorna) {
         const ora = performance.now()
         if (!pausa) {
           orologio += ora - ultimo
+          // doppio tempo spento mentre suona: il colpo a metà si salta e si aspetta il battito
+          if (meta && !doppio && programmato < k) { meta = false; prossimo += 30000 / bpm }
           const pos = n % gruppo
-          const b = imp.pattern[pos] || { s: 'alto' }
+          // a metà battito sempre il suono normale: quello diverso resta solo sul battito scelto
+          const b = meta ? { s: 'alto' } : imp.pattern[pos] || { s: 'alto' }
           // programma il suono del prossimo battito con un po' di anticipo
-          if (programmato < n && prossimo < D && prossimo - orologio < 120) {
+          if (programmato < k && prossimo < D && prossimo - orologio < 120) {
             audio.colpoMetronomo((prossimo - orologio) / 1000, b.s, suono)
-            programmato = n
+            programmato = k
           }
           if (orologio >= prossimo && prossimo < D) {
-            n++
-            mostra({ fase: 'lavoro', battito: gruppo > 1 ? pos + 1 : n, n, livello: b.s, parola: b.p || '', colpo: n })
-            if (imp.vibrazione && navigator.vibrate && b.s !== 'muto') navigator.vibrate(b.s === 'diverso' ? 70 : 30)
-            prossimo += 60000 / bpm
+            k++
+            if (meta) mostra({ mezzo: true, colpo: k })
+            else {
+              n++
+              mostra({ fase: 'lavoro', battito: gruppo > 1 ? pos + 1 : n, n, livello: b.s, parola: b.p || '', mezzo: false, colpo: k })
+            }
+            if (imp.vibrazione && navigator.vibrate && b.s !== 'muto') navigator.vibrate(b.s === 'diverso' ? 70 : meta ? 15 : 30)
+            meta = doppio && !meta
+            prossimo += (meta || vista.mezzo ? 30000 : 60000) / bpm
           }
           const sec = libero ? Math.floor(orologio / 1000) : Math.max(0, Math.ceil((D - orologio) / 1000))
           if (sec !== ultimoSec) { ultimoSec = sec; mostra({ restante: sec }) }
@@ -114,6 +125,8 @@ export function creaMetronomo(imp, aggiorna) {
     ferma: () => { stop = true },
     pausa: () => { pausa = true; mostra({ inPausa: true }) },
     riprendi: () => { audio.riprendiAudio(); pausa = false; mostra({ inPausa: false }) },
+    // accende o spegne il doppio tempo mentre suona
+    raddoppia: () => { doppio = !doppio; mostra({ doppio }) },
     // cambia i BPM durante l'esercizio (vale anche per le serie successive)
     cambia: (delta) => {
       const nuovo = Math.max(30, Math.min(300, bpm + delta))

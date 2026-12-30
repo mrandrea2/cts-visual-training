@@ -20,7 +20,7 @@ Regola grafica: solo righe dritte e palle rotonde. La pallina con il play fa par
    - Con stimoli: i 9 esercizi già presenti (risposta, leggi il servizio, dritto o rovescio, copertura...).
    - Split step misurato: telefono in tasca, il sensore di movimento misura quando si atterra rispetto al colpo.
 5. **Partita simulata**: punteggio vero, chi serve, recuperi tra i punti (10-25"), cambio campo, guida in 4 fasi tra un punto e l'altro, arbitro a voce, resoconto finale con mappa dei rimbalzi. L'esito del punto è simulato: il preparatore può correggerlo con «Il punto era suo / mio».
-6. **Metronomo**: manuale + 11 esercizi pronti (scaletta, palline e racchetta). Suoni: click, beep, legno o racchetta; «diverso» = battito di mani.
+6. **Metronomo** (anche a doppio tempo, attivabile mentre suona: due colpi per battito, il suono diverso resta sul battito): manuale + 11 esercizi pronti (scaletta, palline e racchetta). Suoni: click, beep, legno o racchetta; «diverso» = battito di mani.
 
 Mano, livello e superficie si scelgono in alto nella home e valgono per partita, esercizi sul campo e giochi.
 

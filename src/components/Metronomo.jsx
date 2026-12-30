@@ -93,6 +93,9 @@ export function MetronomoImpostazioni({ m, set, voce, onIndietro, onAvvia }) {
         <Riga etichetta="Regola fine" aiuto={passo(m.bpm)}>
           <Stepper valore={m.bpm} min={30} max={240} passo={1} onChange={(v) => set({ bpm: v })} formato={(v) => `${v} BPM`} />
         </Riga>
+        <Riga etichetta="Velocità dei colpi" aiuto={!m.doppio ? 'Un colpo per ogni battito' : m.gruppo > 1 ? `Doppio tempo: due colpi per battito. Con ${m.gruppo} battiti il gruppo ricomincia ogni ${m.gruppo * 2} colpi` : 'Doppio tempo: due colpi per ogni battito'}>
+          <Segmenti valore={m.doppio ? 'doppia' : 'normale'} onChange={(v) => set({ doppio: v === 'doppia' })} opzioni={[{ id: 'normale', nome: 'Normale' }, { id: 'doppia', nome: 'Doppia' }]} />
+        </Riga>
         <TapTempo onBpm={(b) => set({ bpm: b })} />
       </Sezione>
 
@@ -153,7 +156,7 @@ export function MetronomoImpostazioni({ m, set, voce, onIndietro, onAvvia }) {
   )
 }
 
-export function MetronomoEsecuzione({ stato, m, titolo, onPausa, onRiprendi, onRiavvia, onStop, onCambia }) {
+export function MetronomoEsecuzione({ stato, m, titolo, onPausa, onRiprendi, onRiavvia, onStop, onCambia, onRaddoppia }) {
   const fase = stato?.fase || 'pronto'
   const libero = !m.durataSerie
   const ferma = (e) => e.stopPropagation()
@@ -161,8 +164,8 @@ export function MetronomoEsecuzione({ stato, m, titolo, onPausa, onRiprendi, onR
   return (
     <div className="esecuzione metro-run">
       {m.lampo && fase === 'lavoro' && stato.colpo > 0 && (
-        <div key={stato.colpo} className={`lampo ${stato.livello || ''}`}
-          style={{ animationDuration: `${Math.min(260, 36000 / (stato.bpm || 120))}ms` }} />
+        <div key={stato.colpo} className={`lampo ${stato.mezzo ? 'mezzo' : stato.livello || ''}`}
+          style={{ animationDuration: `${Math.min(260, (stato.doppio ? 18000 : 36000) / (stato.bpm || 120))}ms` }} />
       )}
       {fase !== 'conto' && (
         <div className="hud">
@@ -189,7 +192,7 @@ export function MetronomoEsecuzione({ stato, m, titolo, onPausa, onRiprendi, onR
         <div className="grande-centro">
           <div className="conto" key={stato.valore}>{stato.valore}</div>
           <div className="sotto">{titolo}</div>
-          <div className="sotto">{m.bpm} BPM</div>
+          <div className="sotto">{m.bpm} BPM{m.doppio ? ', doppio tempo' : ''}</div>
         </div>
       )}
 
@@ -217,6 +220,9 @@ export function MetronomoEsecuzione({ stato, m, titolo, onPausa, onRiprendi, onR
         </div>
       )}
 
+      {(fase === 'lavoro' || fase === 'recupero') && (
+        <button type="button" className={`metro-doppio ${stato.doppio ? 'on' : ''}`} aria-pressed={!!stato.doppio} onPointerDown={ferma} onClick={onRaddoppia}>Doppio tempo</button>
+      )}
       {(fase === 'lavoro' || fase === 'recupero') && (
         <div className="metro-bpm" onPointerDown={ferma}>
           <button type="button" onClick={() => onCambia(-5)} aria-label="Meno 5 BPM">−5</button>

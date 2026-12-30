@@ -273,6 +273,7 @@ export const MET_DEFAULT = {
   bpm: 120, // battiti al minuto
   gruppo: 4, // battiti in un gruppo (1 = tutti uguali)
   pattern: patternBase(4),
+  doppio: false, // doppio tempo: un colpo in più a metà di ogni battito
   durataSerie: 30, // 0 = libera, fino a Stop
   serie: 4,
   recupero: 45,
